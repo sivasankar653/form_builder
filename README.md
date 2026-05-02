@@ -150,7 +150,7 @@ The Enhanced Form Builder is a feature-rich web application that combines a visu
 ### File Structure
 
 ```
-form_builder - Copy/
+form_builder/
 ├── index.html                 # Main application entry point (2000+ lines)
 ├── api/
 │   └── ai-proxy.php          # AI provider proxy (handles CORS & API calls)
