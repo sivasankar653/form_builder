@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Enhanced Form Builder
+  </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+  <link href="css/base.css" rel="stylesheet"/>
+  <link href="css/components.css" rel="stylesheet"/>
+  <link href="css/forms.css" rel="stylesheet"/>
+  <link href="css/layout.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <link href="css/themes.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Skip link for keyboard navigation -->
+  <a href="#form-sections-content" class="skip-link">Skip to form canvas</a>
+  
+  <!-- Screen reader announcements -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1500;" role="alert" aria-live="polite">
+   <!-- Toasts will be inserted here dynamically -->
+  </div>
+  <!-- Keyboard shortcuts help modal -->
+  <div aria-hidden="true" class="modal fade" id="shortcutsModal" tabindex="-1">
+   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header bg-dark text-white">
+      <h5 class="modal-title">
+       <i class="fas fa-keyboard me-2"></i>Keyboard Shortcuts
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <div class="keyboard-shortcuts-list">
+       <div class="alert alert-info mb-4">
+        <i class="fas fa-info-circle me-2"></i>
+        Both <kbd>Ctrl</kbd> and <kbd>Alt</kbd> based shortcuts are supported. Press <kbd>F1</kbd> anytime to show this help.
+       </div>
+       <div class="row">
+        <div class="col-md-6">
+         <div class="shortcut-category mb-4">
+          <h6 class="fw-bold text-primary"><i class="fas fa-save me-2"></i>File Operations</h6>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Quick save</span>
+           <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Save form (dialog)</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>S</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>New form</span>
+           <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Preview form</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>P</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Show JSON output</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>J</kbd></div>
+          </div>
+         </div>
+         <div class="shortcut-category mb-4">
+          <h6 class="fw-bold text-success"><i class="fas fa-edit me-2"></i>Editing</h6>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Undo</span>
+           <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Redo</span>
+           <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>Y</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Delete element</span>
+           <div class="shortcut-keys"><kbd>Delete</kbd> / <kbd>Backspace</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Duplicate element</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>D</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Copy element</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>C</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Paste element</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>V</kbd></div>
+          </div>
+         </div>
+        </div>
+        <div class="col-md-6">
+         <div class="shortcut-category mb-4">
+          <h6 class="fw-bold text-info"><i class="fas fa-arrows-alt me-2"></i>Element Movement</h6>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Move element up</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>↑</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Move element down</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>↓</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Navigate up</span>
+           <div class="shortcut-keys"><kbd>↑</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Navigate down</span>
+           <div class="shortcut-keys"><kbd>↓</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Deselect element</span>
+           <div class="shortcut-keys"><kbd>Esc</kbd></div>
+          </div>
+         </div>
+         <div class="shortcut-category mb-4">
+          <h6 class="fw-bold text-warning"><i class="fas fa-compass me-2"></i>Navigation</h6>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Search elements</span>
+           <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Toggle panel</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>B</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Toggle theme</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>T</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Add new section</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>N</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Lock/unlock element</span>
+           <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>L</kbd></div>
+          </div>
+          <div class="shortcut-item d-flex justify-content-between align-items-center mb-2">
+           <span>Show shortcuts</span>
+           <div class="shortcut-keys"><kbd>F1</kbd></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Template Selection Modal - Shown on startup -->
+  <div aria-labelledby="templateSelectionLabel" class="modal" id="templateSelectionModal" tabindex="-1">
+   <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+     <div class="modal-header bg-primary text-white border-0">
+      <h5 class="modal-title" id="templateSelectionLabel">
+       <i class="fas fa-file-alt me-2"></i>Choose a Template to Start
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-3">
+       <!-- Blank Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="blank">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-square fa-4x text-muted"></i>
+          </div>
+          <h5 class="card-title">Blank Form</h5>
+          <p class="card-text text-muted small">Start with a completely empty form. Build from scratch with full control.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Start Blank
+          </button>
+         </div>
+        </div>
+       </div>
+       <!-- Contact Form Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="contact">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-envelope fa-4x text-primary"></i>
+          </div>
+          <h5 class="card-title">Contact Form</h5>
+          <p class="card-text text-muted small">Pre-configured form with name, email, phone, and message fields.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Use Template
+          </button>
+         </div>
+        </div>
+       </div>
+       <!-- Registration Form Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="registration">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-user-plus fa-4x text-success"></i>
+          </div>
+          <h5 class="card-title">Registration Form</h5>
+          <p class="card-text text-muted small">Complete registration with username, password, email validation, and terms.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Use Template
+          </button>
+         </div>
+        </div>
+       </div>
+       <!-- Survey Form Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="survey">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-poll fa-4x text-warning"></i>
+          </div>
+          <h5 class="card-title">Survey Form</h5>
+          <p class="card-text text-muted small">Multi-section survey with rating scales, multiple choice, and open-ended questions.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Use Template
+          </button>
+         </div>
+        </div>
+       </div>
+       <!-- Job Application Form Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="job-application">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-briefcase fa-4x text-info"></i>
+          </div>
+          <h5 class="card-title">Job Application</h5>
+          <p class="card-text text-muted small">Professional application form with resume upload, experience, and skills sections.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Use Template
+          </button>
+         </div>
+        </div>
+       </div>
+       <!-- Feedback Form Template -->
+       <div class="col-md-6">
+        <div class="template-card card h-100 border-2 cursor-pointer" data-template="feedback">
+         <div class="card-body text-center">
+          <div class="template-icon mb-3">
+           <i class="fas fa-thumbs-up fa-4x text-danger"></i>
+          </div>
+          <h5 class="card-title">Feedback Form</h5>
+          <p class="card-text text-muted small">Collect user feedback with satisfaction ratings, suggestions, and follow-up options.</p>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button">
+           <i class="fas fa-arrow-right me-1"></i>Use Template
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="alert alert-info mt-4 mb-0">
+       <i class="fas fa-info-circle me-2"></i>
+       <strong>Tip:</strong> You can always start with a blank form or switch templates later from the File menu.
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="toolbar">
+   <div class="d-flex align-items-center">
+    <div class="logo me-3">
+     <i class="fas fa-edit fa-lg me-2">
+     </i>
+    </div>
+    <h4 class="m-0">
+     Enhanced Form Builder
+    </h4>
+    <div class="toolbar-badge ms-2">
+     Pro
+    </div>
+   </div>
+   <div class="d-flex flex-wrap">
+    <div class="toolbar-section">
+     <div class="section-label">
+      File
+     </div>
+     <div class="dropdown">
+      <button aria-expanded="false" class="btn btn-outline-light btn-sm" data-bs-toggle="dropdown" id="fileDropdown" type="button">
+       <i class="fas fa-file me-1">
+       </i>
+       File Options
+       <i class="fas fa-caret-down ms-1">
+       </i>
+      </button>
+      <ul aria-labelledby="fileDropdown" class="dropdown-menu">
+       <li>
+        <a class="dropdown-item" href="#" id="save-form">
+         <i class="fas fa-save me-2">
+         </i>
+         Save
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="load-form">
+         <i class="fas fa-folder-open me-2">
+         </i>
+         Open
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="exportJsonBtn">
+         <i class="fas fa-file-code me-2">
+         </i>
+         Export JSON
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="exportPdfBtn">
+         <i class="fas fa-file-pdf me-2">
+         </i>
+         Export PDF
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="exportHtmlBtn">
+         <i class="fas fa-file-code me-2">
+         </i>
+         Export HTML
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#importJsonModal" data-bs-toggle="modal" href="#" id="importJsonBtn">
+         <i class="fas fa-file-import me-2">
+         </i>
+         Import JSON
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="toolbar-divider mx-3">
+    </div>
+    <!-- AI Form Generator -->
+    <div class="toolbar-section">
+     <div class="section-label">
+      <i class="fas fa-magic me-1"></i> AI
+     </div>
+     <button class="btn btn-outline-warning btn-sm" id="ai-generate-btn" data-bs-toggle="modal" data-bs-target="#aiGeneratorModal" title="Generate form from description">
+      <i class="fas fa-robot me-1"></i>
+      AI Generate
+     </button>
+    </div>
+    <div class="toolbar-divider mx-3">
+    </div>
+    <div class="toolbar-section">
+     <div class="section-label">
+      Edit
+     </div>
+     <div class="btn-group me-2">
+      <button aria-label="Undo" class="btn btn-outline-light btn-sm history-btn" disabled="" id="undo-action" title="Undo (Ctrl+Z)">
+       <i class="fas fa-undo">
+       </i>
+      </button>
+      <button aria-label="Redo" class="btn btn-outline-light btn-sm history-btn" disabled="" id="redo-action" title="Redo (Ctrl+Y)">
+       <i class="fas fa-redo">
+       </i>
+      </button>
+      <button class="btn btn-outline-light btn-sm" id="clear-canvas" title="Clear Canvas">
+       <i class="fas fa-trash-alt">
+       </i>
+       Clear
+      </button>
+      <button class="btn btn-outline-light btn-sm" id="bulk-select-toggle" title="Bulk Select Mode (Ctrl+B)">
+       <i class="fas fa-check-double">
+       </i>
+       Select
+      </button>
+     </div>
+    </div>
+    <div class="toolbar-divider mx-3">
+    </div>
+    <div class="toolbar-section">
+     <div class="section-label">
+      View
+     </div>
+     <div class="btn-group me-2">
+      <button class="btn btn-outline-light btn-sm" id="preview-form" title="Preview Form (Ctrl+P)">
+       <i class="fas fa-eye">
+       </i>
+       Preview
+      </button>
+      <button class="btn btn-outline-light btn-sm" id="get-json" title="Get JSON (Ctrl+J)">
+       <i class="fas fa-code">
+       </i>
+       JSON
+      </button>
+     </div>
+    </div>
+    <div class="toolbar-divider mx-3">
+    </div>
+    <div class="toolbar-section">
+     <div class="section-label">
+      Tools
+     </div>
+     <div class="dropdown">
+      <button aria-expanded="false" class="btn btn-outline-light btn-sm" data-bs-toggle="dropdown" id="toolsDropdown" type="button">
+       <i class="fas fa-tools me-1">
+       </i>
+       Tools
+       <i class="fas fa-caret-down ms-1">
+       </i>
+      </button>
+      <ul aria-labelledby="toolsDropdown" class="dropdown-menu">
+       <li>
+        <a class="dropdown-item" href="#" id="load-example">
+         <i class="fas fa-vial me-2">
+         </i>
+         Example Form
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="templates-btn">
+         <i class="fas fa-file-alt me-2">
+         </i>
+         Templates
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#" id="form-settings">
+         <i class="fas fa-cog me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#shortcutsModal" data-bs-toggle="modal" href="#" id="keyboard-shortcuts">
+         <i class="fas fa-keyboard me-2">
+         </i>
+         Keyboard Shortcuts
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#formStatsModal" data-bs-toggle="modal" href="#" id="form-stats-btn">
+         <i class="fas fa-chart-bar me-2">
+         </i>
+         Form Statistics
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#versionHistoryModal" data-bs-toggle="modal" href="#" id="version-history-btn">
+         <i class="fas fa-history me-2">
+         </i>
+         Version History
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#dependenciesModal" data-bs-toggle="modal" href="#" id="dependencies-map-btn">
+         <i class="fas fa-project-diagram me-2">
+         </i>
+         Dependencies Map
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#collaborationModal" data-bs-toggle="modal" href="#" id="collaboration-btn">
+         <i class="fas fa-users me-2">
+         </i>
+         Collaboration
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#commentsModal" data-bs-toggle="modal" href="#" id="comments-btn">
+         <i class="fas fa-comments me-2">
+         </i>
+         Comments & Notes
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-bs-target="#accessibilityModal" data-bs-toggle="modal" href="#" id="accessibility-btn">
+         <i class="fas fa-universal-access me-2">
+         </i>
+         Accessibility Audit
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="toolbar-divider mx-3">
+    </div>
+    <!-- Dark Mode Toggle - Switch -->
+    <div class="toolbar-section">
+     <div class="section-label">
+      Theme
+     </div>
+     <div class="theme-toggle-wrapper d-flex align-items-center">
+      <span class="me-2 text-light">
+       <i class="fas fa-sun fa-fw">
+       </i>
+      </span>
+      <div class="form-check form-switch me-2">
+       <input class="form-check-input" id="darkModeToggle" type="checkbox"/>
+       <label class="form-check-label" for="darkModeToggle">
+        <span class="visually-hidden">
+         Toggle dark mode
+        </span>
+       </label>
+      </div>
+      <span class="me-2 text-light">
+       <i class="fas fa-moon fa-fw">
+       </i>
+      </span>
+     </div>
+    </div>
+    <!-- Auto-save Indicator -->
+    <div class="toolbar-section ms-auto">
+     <div class="text-light small text-end" id="auto-save-indicator" title="Auto-save status">
+      <div><i class="fas fa-cloud me-1"></i><span id="auto-save-status">Auto-save enabled</span></div>
+      <small class="text-light opacity-75" id="auto-save-time"></small>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="builder-area">
+   <!-- Left Panel - Elements -->
+   <div class="elements-panel">
+    <div class="elements-panel-header d-flex justify-content-between align-items-center mb-3">
+     <h5 class="m-0">
+      Form Elements
+     </h5>
+     <div class="search-container input-group input-group-sm">
+      <input class="form-control" id="elements-search" placeholder="Search elements" type="text"/>
+      <button class="btn btn-outline-secondary" id="clear-search" type="button">
+       <i class="fas fa-times">
+       </i>
+      </button>
+     </div>
+    </div>
+    <ul class="nav nav-tabs nav-fill element-category-tabs mb-3" role="tablist">
+     <li class="nav-item" role="presentation">
+      <button aria-selected="true" class="nav-link active" data-bs-target="#basic-elements" data-bs-toggle="tab" id="basic-tab" role="tab" type="button">
+       <i class="fas fa-cube me-1">
+       </i>
+       Basic
+      </button>
+     </li>
+     <li class="nav-item" role="presentation">
+      <button aria-selected="false" class="nav-link" data-bs-target="#advanced-elements" data-bs-toggle="tab" id="advanced-tab" role="tab" tabindex="-1" type="button">
+       <i class="fas fa-sliders-h me-1">
+       </i>
+       Advanced
+      </button>
+     </li>
+     <li class="nav-item" role="presentation">
+      <button aria-selected="false" class="nav-link" data-bs-target="#layout-elements" data-bs-toggle="tab" id="layout-tab" role="tab" tabindex="-1" type="button">
+       <i class="fas fa-columns me-1">
+       </i>
+       Layout
+      </button>
+     </li>
+    </ul>
+    <div class="tab-content elements-container">
+     <!-- Basic Elements Category -->
+     <div aria-labelledby="basic-tab" class="tab-pane fade active show" id="basic-elements" role="tabpanel">
+      <div class="element-item" data-element-type="text" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-font">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Text Input
+        </span>
+        <span class="element-hint">
+         Single line text
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="email" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-envelope">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Email Input
+        </span>
+        <span class="element-hint">
+         Email address
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="number" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-hashtag">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Number Input
+        </span>
+        <span class="element-hint">
+         Numeric values
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="textarea">
+       <div class="element-icon">
+        <i class="fas fa-paragraph">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Text Area
+        </span>
+        <span class="element-hint">
+         Multi-line text
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="select">
+       <div class="element-icon">
+        <i class="fas fa-list">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Dropdown
+        </span>
+        <span class="element-hint">
+         Select from options
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="checkbox">
+       <div class="element-icon">
+        <i class="fas fa-check-square">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Checkbox Group
+        </span>
+        <span class="element-hint">
+         Multiple selections
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="radio">
+       <div class="element-icon">
+        <i class="fas fa-dot-circle">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Radio Group
+        </span>
+        <span class="element-hint">
+         Single selection
+        </span>
+       </div>
+      </div>
+     </div>
+     <!-- Advanced Elements Category -->
+     <div aria-labelledby="advanced-tab" class="tab-pane fade" id="advanced-elements" role="tabpanel">
+      <div class="element-item" data-element-type="date" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-calendar">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Date Input
+        </span>
+        <span class="element-hint">
+         Date picker
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="time" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-clock">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Time Input
+        </span>
+        <span class="element-hint">
+         Time picker
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="tel" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-phone">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Telephone Input
+        </span>
+        <span class="element-hint">
+         Phone number
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="file" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-file">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         File Upload
+        </span>
+        <span class="element-hint">
+         File attachment
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="color" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-palette">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Color Picker
+        </span>
+        <span class="element-hint">
+         Color selection
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="range" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-sliders-h">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Range Slider
+        </span>
+        <span class="element-hint">
+         Slider control
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="rating">
+       <div class="element-icon">
+        <i class="fas fa-star">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Rating
+        </span>
+        <span class="element-hint">
+         Star rating input
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="signature">
+       <div class="element-icon">
+        <i class="fas fa-signature">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Signature
+        </span>
+        <span class="element-hint">
+         Digital signature
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="url" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-link">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         URL Input
+        </span>
+        <span class="element-hint">
+         Website URL
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="password" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-lock">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Password Input
+        </span>
+        <span class="element-hint">
+         Masked text field
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="search" data-type="input">
+       <div class="element-icon">
+        <i class="fas fa-search">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Search Input
+        </span>
+        <span class="element-hint">
+         Searchable field
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="switch">
+       <div class="element-icon">
+        <i class="fas fa-toggle-on">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Toggle Switch
+        </span>
+        <span class="element-hint">
+         On/off toggle
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="autocomplete">
+       <div class="element-icon">
+        <i class="fas fa-magic">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Autocomplete
+        </span>
+        <span class="element-hint">
+         Predictive suggestions
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="button">
+       <div class="element-icon">
+        <i class="fas fa-hand-pointer">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Button
+        </span>
+        <span class="element-hint">
+         Clickable action
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="hidden">
+       <div class="element-icon">
+        <i class="fas fa-eye-slash">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Hidden Field
+        </span>
+        <span class="element-hint">
+         Not visible to user
+        </span>
+       </div>
+      </div>
+     </div>
+     <!-- Layout Elements Category -->
+     <div aria-labelledby="layout-tab" class="tab-pane fade" id="layout-elements" role="tabpanel">
+      <div class="element-item" data-type="header">
+       <div class="element-icon">
+        <i class="fas fa-heading">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Section Header
+        </span>
+        <span class="element-hint">
+         Title or heading
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="paragraph">
+       <div class="element-icon">
+        <i class="fas fa-align-left">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Paragraph Text
+        </span>
+        <span class="element-hint">
+         Descriptive text
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="divider">
+       <div class="element-icon">
+        <i class="fas fa-minus">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Divider
+        </span>
+        <span class="element-hint">
+         Section separator
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="two-col" data-type="columns">
+       <div class="element-icon">
+        <i class="fas fa-columns">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Two Columns
+        </span>
+        <span class="element-hint">
+         Split section
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="three-col" data-type="columns">
+       <div class="element-icon">
+        <i class="fas fa-columns">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Three Columns
+        </span>
+        <span class="element-hint">
+         Three-way split
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-element-type="four-col" data-type="columns">
+       <div class="element-icon">
+        <i class="fas fa-th">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Four Columns
+        </span>
+        <span class="element-hint">
+         Four-way split
+        </span>
+       </div>
+      </div>
+      <div class="element-item" data-type="repeater">
+       <div class="element-icon">
+        <i class="fas fa-layer-group">
+        </i>
+       </div>
+       <div class="element-info">
+        <span class="element-name">
+         Repeater Field
+        </span>
+        <span class="element-hint">
+         Add/remove rows
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="elements-panel-footer mt-3">
+     <hr/>
+     <h6>
+      Form Structure
+     </h6>
+     <button class="btn btn-primary btn-sm w-100 mb-2" id="add-section">
+      <i class="fas fa-plus-circle me-1">
+      </i>
+      Add New Section
+     </button>
+    </div>
+    <!-- Resize Handle -->
+    <div class="panel-resize-handle" id="elements-resize-handle"></div>
+   </div>
+   <!-- Middle Panel - Form Canvas -->
+   <div class="form-canvas" id="form-canvas">
+    <!-- Canvas Search Bar -->
+    <div class="canvas-search-bar mb-2">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+      <input type="text" class="form-control" id="canvas-search" placeholder="Search form elements... (Ctrl+F)">
+      <select class="form-select" id="canvas-filter-type" style="max-width: 130px;">
+       <option value="">All Types</option>
+       <option value="input">Inputs</option>
+       <option value="textarea">Textarea</option>
+       <option value="select">Dropdown</option>
+       <option value="checkbox">Checkbox</option>
+       <option value="radio">Radio</option>
+       <option value="header">Header</option>
+       <option value="paragraph">Paragraph</option>
+      </select>
+      <button class="btn btn-outline-secondary" id="canvas-search-clear" type="button" title="Clear Search">
+       <i class="fas fa-times"></i>
+      </button>
+     </div>
+     <div class="search-results-info small text-muted mt-1" id="canvas-search-info" style="display: none;">
+      <span id="canvas-search-count">0</span> element(s) found
+      <button class="btn btn-link btn-sm p-0 ms-2" id="canvas-search-prev" title="Previous match"><i class="fas fa-chevron-up"></i></button>
+      <button class="btn btn-link btn-sm p-0 ms-1" id="canvas-search-next" title="Next match"><i class="fas fa-chevron-down"></i></button>
+     </div>
+    </div>
+    <!-- Form Header (Google Forms style) -->
+    <div class="form-header-card" id="form-header-card">
+     <div class="form-header-accent"></div>
+     <div class="form-header-content">
+      <div class="form-title-wrapper">
+       <input type="text" class="form-title-input" id="formTitle" placeholder="Untitled Form" value="Untitled Form" maxlength="100">
+      </div>
+      <div class="form-description-wrapper">
+       <textarea class="form-description-input" id="formDescription" placeholder="Form description" rows="1"></textarea>
+      </div>
+     </div>
+    </div>
+    <!-- Step form tabs will be inserted here -->
+    <ul class="nav nav-tabs" id="form-sections-tabs" role="tablist">
+     <li class="nav-item" role="presentation">
+      <button aria-controls="section-1" aria-selected="true" class="nav-link active" data-bs-target="#section-1" data-bs-toggle="tab" id="section-1-tab" role="tab" type="button">
+       <span class="badge-step active">1</span>
+       <span class="section-title">Section 1</span>
+       <span class="section-actions ms-2">
+        <i class="fas fa-edit edit-section-name" data-section-id="1" title="Edit Section Name"></i>
+        <i class="fas fa-trash delete-section" data-section-id="1" title="Delete Section"></i>
+       </span>
+      </button>
+     </li>
+     <li class="nav-item ms-auto" role="presentation">
+      <button class="btn btn-sm btn-outline-primary" id="add-step-button" type="button">
+       <i class="fas fa-plus"></i>
+       Add Step
+      </button>
+     </li>
+    </ul>
+    <div class="tab-content" id="form-sections-content" aria-label="Form canvas - drag elements here or use keyboard to navigate">
+     <div aria-labelledby="section-1-tab" class="tab-pane fade show active" id="section-1" role="tabpanel">
+      <div class="form-section" data-section-id="1" role="list" aria-label="Form elements in Section 1">
+       <div class="canvas-placeholder" role="status">
+        <i class="fas fa-arrows-alt fa-2x mb-3" aria-hidden="true">
+        </i>
+        <h5>
+         Drag elements here to build your form
+        </h5>
+        <p>
+         Select any element to configure its properties
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Right Panel - Properties -->
+   <div class="properties-panel" id="properties-panel">
+    <!-- Resize Handle -->
+    <div class="panel-resize-handle" id="properties-resize-handle"></div>
+    <div class="properties-panel-header d-flex justify-content-between align-items-center mb-3">
+     <div class="panel-title">
+      <h5 class="m-0 d-flex align-items-center">
+       <i class="fas fa-sliders-h me-2">
+       </i>
+       <span id="properties-title">
+        Properties
+       </span>
+       <span class="ms-2 badge bg-primary" id="element-type-badge">
+       </span>
+      </h5>
+     </div>
+     <div class="panel-actions">
+      <button class="btn btn-sm btn-light" id="toggle-panel-size" title="Toggle panel size">
+       <i class="fas fa-expand-alt">
+       </i>
+      </button>
+      <button class="btn btn-sm btn-light ms-1" id="collapse-properties" title="Collapse panel">
+       <i class="fas fa-chevron-right">
+       </i>
+      </button>
+     </div>
+    </div>
+    <div class="panel-search mb-3">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-transparent border-end-0">
+       <i class="fas fa-search text-muted">
+       </i>
+      </span>
+      <input class="form-control form-control-sm border-start-0" id="properties-search" placeholder="Search properties..." type="text"/>
+     </div>
+    </div>
+    <ul class="nav nav-pills nav-tabs-fancy mb-3" id="properties-tabs" role="tablist">
+     <li class="nav-item" role="presentation">
+      <button aria-controls="element-properties-content" aria-selected="true" class="nav-link active" data-bs-target="#element-properties-content" data-bs-toggle="tab" id="element-properties-tab" role="tab" type="button">
+       <i class="fas fa-cube me-1">
+       </i>
+       Element
+      </button>
+     </li>
+     <li class="nav-item" role="presentation">
+      <button aria-controls="conditions-content" aria-selected="false" class="nav-link" data-bs-target="#conditions-content" data-bs-toggle="tab" id="conditions-tab" role="tab" type="button">
+       <i class="fas fa-code-branch me-1">
+       </i>
+       Logic
+      </button>
+     </li>
+     <li class="nav-item" role="presentation">
+      <button aria-controls="validation-content" aria-selected="false" class="nav-link" data-bs-target="#validation-content" data-bs-toggle="tab" id="validation-tab" role="tab" type="button">
+       <i class="fas fa-check-circle me-1">
+       </i>
+       Validation
+      </button>
+     </li>
+     <li class="nav-item" role="presentation">
+      <button aria-controls="advanced-content" aria-selected="false" class="nav-link" data-bs-target="#advanced-content" data-bs-toggle="tab" id="advanced-tab" role="tab" type="button">
+       <i class="fas fa-cogs me-1">
+       </i>
+       Advanced
+      </button>
+     </li>
+    </ul>
+    <div class="tab-content properties-content" id="properties-tabs-content">
+     <div aria-labelledby="element-properties-tab" class="tab-pane fade show active" id="element-properties-content" role="tabpanel">
+      <div class="text-muted property-empty-state" id="no-selection">
+       <div class="empty-state-icon">
+        <i class="fas fa-hand-pointer fa-3x mb-3 text-primary-light">
+        </i>
+       </div>
+       <h6>
+        No Element Selected
+       </h6>
+       <p>
+        Select an element on the form to configure its properties.
+       </p>
+      </div>
+      <div id="element-properties" style="display: none;">
+       <!-- Properties will be loaded dynamically -->
+      </div>
+     </div>
+     <div aria-labelledby="conditions-tab" class="tab-pane fade" id="conditions-content" role="tabpanel">
+      <div class="text-muted property-empty-state" id="no-conditions-selection">
+       <div class="empty-state-icon">
+        <i class="fas fa-code-branch fa-3x mb-3 text-primary-light">
+        </i>
+       </div>
+       <h6>
+        No Element Selected
+       </h6>
+       <p>
+        Select an element to configure its display conditions.
+       </p>
+      </div>
+      <div id="element-conditions" style="display: none;">
+       <div class="property-card mb-3">
+        <div class="card-header d-flex align-items-center">
+         <i class="fas fa-toggle-on me-2 text-primary">
+         </i>
+         <span>
+          Conditional Logic
+         </span>
+         <div class="form-check form-switch ms-auto">
+          <input class="form-check-input" id="enable-conditions" type="checkbox"/>
+          <label class="form-check-label" for="enable-conditions">
+           Enable
+          </label>
+         </div>
+        </div>
+        <div class="card-body">
+         <div id="conditions-container" style="display: none;">
+          <!-- Full-width toggle for expanded view -->
+          <div class="expand-toggle mb-3">
+           <button class="btn btn-sm btn-outline-secondary w-100" id="expand-conditions">
+            <i class="fas fa-expand-alt me-1">
+            </i>
+            Expand View for More Space
+           </button>
+          </div>
+          <div class="conditions-builder rounded p-4 bg-light">
+           <!-- Visual Rule Builder Interface -->
+           <div class="flow-builder mb-4">
+            <div class="flow-canvas p-4" id="flow-canvas">
+             <!-- Start node -->
+             <div class="flow-node flow-start-node mb-3">
+              <div class="flow-node-content">
+               <span class="me-2">
+                <i class="fas fa-play-circle">
+                </i>
+               </span>
+               Start
+              </div>
+             </div>
+             <!-- If node -->
+             <div class="flow-node flow-if-node mb-3">
+              <div class="flow-node-header">
+               <span class="badge bg-primary p-2">
+                IF
+               </span>
+               <select class="form-select form-select-sm ms-2" id="condition-logic" style="width: auto">
+                <option value="all">
+                 ALL conditions are true
+                </option>
+                <option value="any">
+                 ANY condition is true
+                </option>
+               </select>
+              </div>
+              <!-- Condition groups container -->
+              <div id="condition-groups-container">
+               <div class="condition-group bg-white p-3 border rounded shadow-sm mb-3">
+                <div class="condition-group-header d-flex align-items-center mb-3 pb-2 border-bottom">
+                 <span class="badge bg-info p-2 me-2">
+                  Group 1
+                 </span>
+                 <select class="group-operator form-select form-select-sm" style="width: auto">
+                  <option value="AND">
+                   AND
+                  </option>
+                  <option value="OR">
+                   OR
+                  </option>
+                 </select>
+                 <button class="btn btn-sm btn-outline-danger ms-auto remove-group" style="display: none;">
+                  <i class="fas fa-times">
+                  </i>
+                 </button>
+                </div>
+                <div class="condition-rows" id="condition-rows">
+                 <div class="empty-conditions-placeholder text-center p-3 mb-3 rounded bg-light">
+                  <i class="fas fa-plus-circle fa-2x mb-2 text-muted">
+                  </i>
+                  <p class="mb-0 text-muted">
+                   No conditions added yet. Add your first condition below.
+                  </p>
+                 </div>
+                 <!-- Conditions will be added here -->
+                </div>
+                <button class="btn btn-sm btn-outline-primary add-condition">
+                 <i class="fas fa-plus me-1">
+                 </i>
+                 Add Condition
+                </button>
+               </div>
+              </div>
+              <button class="btn btn-sm btn-secondary mb-3" id="add-condition-group">
+               <i class="fas fa-plus-circle me-1">
+               </i>
+               Add Condition Group
+              </button>
+             </div>
+             <!-- Connector -->
+             <div class="flow-connector mb-3">
+              <div class="flow-connector-line">
+              </div>
+              <div class="flow-connector-label bg-success text-white">
+               TRUE
+              </div>
+             </div>
+             <!-- Then node -->
+             <div class="flow-node flow-then-node mb-3">
+              <div class="flow-node-content">
+               <span class="badge bg-success p-2">
+                THEN
+               </span>
+               <span class="ms-2">
+                Show this element
+               </span>
+              </div>
+             </div>
+             <!-- Connector for false path -->
+             <div class="flow-connector flow-connector-false">
+              <div class="flow-connector-line">
+              </div>
+              <div class="flow-connector-label bg-danger text-white">
+               FALSE
+              </div>
+             </div>
+             <!-- Else node -->
+             <div class="flow-node flow-else-node">
+              <div class="flow-node-content">
+               <span class="badge bg-danger p-2">
+                ELSE
+               </span>
+               <span class="ms-2">
+                Hide this element
+               </span>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+          <!-- Condition Preview with Real-time Updates -->
+          <div class="mt-3 p-3 rounded bg-light">
+           <div class="d-flex align-items-center mb-2">
+            <h6 class="mb-0">
+             <i class="fas fa-eye me-2">
+             </i>
+             Preview
+            </h6>
+            <div class="ms-auto">
+             <button class="btn btn-sm btn-outline-primary" id="test-condition">
+              <i class="fas fa-flask me-1">
+              </i>
+              Test
+             </button>
+            </div>
+           </div>
+           <div class="bg-white p-2 rounded border">
+            <code class="text-primary" id="condition-preview">
+             No conditions defined yet
+            </code>
+           </div>
+           <!-- Live preview of condition results -->
+           <div class="mt-3 p-3 rounded border bg-white" id="condition-live-preview" style="display: none;">
+            <div class="preview-header mb-2 d-flex align-items-center">
+             <h6 class="mb-0">
+              <i class="fas fa-laptop-code me-2">
+              </i>
+              Live Result
+             </h6>
+             <span class="ms-2 badge bg-secondary" id="preview-result-badge">
+              Not evaluated
+             </span>
+            </div>
+            <div id="condition-evaluation-result">
+             Set sample values in the fields above to see if your conditions would be met.
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="property-help p-3 rounded bg-info bg-opacity-10 border border-info border-opacity-25">
+        <i class="fas fa-lightbulb me-2 text-warning">
+        </i>
+        <small>
+         Conditions let you show or hide elements based on values in other fields. Examples:
+        </small>
+        <ul class="mt-2 mb-0 small">
+         <li>
+          Show address fields only when "Shipping Required" is checked
+         </li>
+         <li>
+          Show discount code field only when total amount &gt; $100
+         </li>
+         <li>
+          Show specific questions based on previous answers
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+     <div aria-labelledby="validation-tab" class="tab-pane fade" id="validation-content" role="tabpanel">
+      <div class="text-muted property-empty-state" id="no-validation-selection">
+       <div class="empty-state-icon">
+        <i class="fas fa-check-circle fa-3x mb-3 text-primary-light">
+        </i>
+       </div>
+       <h6>
+        No Element Selected
+       </h6>
+       <p>
+        Select an element to configure its validation rules.
+       </p>
+      </div>
+      <div id="element-validation" style="display: none;">
+       <div class="property-card mb-3">
+        <div class="card-header d-flex align-items-center">
+         <i class="fas fa-shield-alt me-2 text-primary">
+         </i>
+         <span>
+          Validation Rules
+         </span>
+         <div class="form-check form-switch ms-auto">
+          <input class="form-check-input" id="enable-custom-validation" type="checkbox"/>
+          <label class="form-check-label" for="enable-custom-validation">
+           Enable
+          </label>
+         </div>
+        </div>
+        <div class="card-body">
+         <div id="validation-container" style="display: none;">
+          <!-- Preset validation rules -->
+          <div class="mb-3">
+           <label class="form-label">
+            <i class="fas fa-list-check me-1 text-muted"></i>
+            Preset Rules
+           </label>
+           <select class="form-select form-select-sm" id="validation-preset">
+            <option value="">Custom Pattern</option>
+            <optgroup label="Contact">
+             <option value="email">Email Address</option>
+             <option value="phone">Phone Number</option>
+             <option value="mobile_india">Mobile (India)</option>
+             <option value="url">URL</option>
+            </optgroup>
+            <optgroup label="India Specific">
+             <option value="pincode">PIN Code (India)</option>
+             <option value="aadhar">Aadhar Number</option>
+             <option value="pan">PAN Number</option>
+             <option value="gstin">GSTIN</option>
+             <option value="ifsc">IFSC Code</option>
+             <option value="vehicle_india">Vehicle Number</option>
+            </optgroup>
+            <optgroup label="General">
+             <option value="number">Number Only</option>
+             <option value="alpha">Letters Only</option>
+             <option value="alphanumeric">Alphanumeric</option>
+             <option value="creditcard">Credit Card</option>
+             <option value="date">Date (YYYY-MM-DD)</option>
+             <option value="time">Time (HH:MM)</option>
+             <option value="ip">IP Address</option>
+            </optgroup>
+           </select>
+          </div>
+          <!-- Min/Max Length -->
+          <div class="row mb-3">
+           <div class="col-6">
+            <label class="form-label small">Min Length</label>
+            <input class="form-control form-control-sm" id="validation-min-length" type="number" min="0" placeholder="0"/>
+           </div>
+           <div class="col-6">
+            <label class="form-label small">Max Length</label>
+            <input class="form-control form-control-sm" id="validation-max-length" type="number" min="0" placeholder="∞"/>
+           </div>
+          </div>
+          <div class="mb-3">
+           <label class="form-label">
+            <i class="fas fa-code me-1 text-muted">
+            </i>
+            Validation Pattern
+            <span class="badge rounded-pill bg-secondary">
+             RegEx
+            </span>
+           </label>
+           <div class="input-group input-group-sm">
+            <span class="input-group-text">
+             /
+            </span>
+            <input class="form-control form-control-sm" id="validation-pattern" type="text"/>
+            <span class="input-group-text">
+             /
+            </span>
+           </div>
+           <small class="form-text text-muted">
+            Example: ^[A-Za-z0-9]{3,}$ for alphanumeric, 3+ chars
+           </small>
+          </div>
+          <div class="mb-3">
+           <label class="form-label">
+            <i class="fas fa-exclamation-triangle me-1 text-warning">
+            </i>
+            Error Message
+           </label>
+           <input class="form-control form-control-sm" id="validation-message" type="text"/>
+          </div>
+          <!-- Live validation toggle -->
+          <div class="mb-3">
+           <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="validation-live" checked>
+            <label class="form-check-label" for="validation-live">
+             <small>Validate on input (live)</small>
+            </label>
+           </div>
+          </div>
+          <div class="validation-test">
+           <label class="form-label">
+            Test Validation
+           </label>
+           <div class="input-group input-group-sm">
+            <input class="form-control form-control-sm" id="validation-test-input" placeholder="Enter test value" type="text"/>
+            <button class="btn btn-outline-primary" id="test-validation">
+             Test
+            </button>
+           </div>
+           <div class="validation-result mt-2" id="validation-test-result" style="display: none;">
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="property-help">
+        <i class="fas fa-lightbulb me-2 text-warning">
+        </i>
+        <small>
+         Validation ensures users enter correct data formats before form submission.
+        </small>
+       </div>
+      </div>
+     </div>
+     <div aria-labelledby="advanced-tab" class="tab-pane fade" id="advanced-content" role="tabpanel">
+      <div class="text-muted property-empty-state" id="no-advanced-selection">
+       <div class="empty-state-icon">
+        <i class="fas fa-cogs fa-3x mb-3 text-primary-light">
+        </i>
+       </div>
+       <h6>
+        No Element Selected
+       </h6>
+       <p>
+        Select an element to configure advanced settings.
+       </p>
+      </div>
+      <div id="element-advanced" style="display: none;">
+       <div class="property-card mb-3">
+        <div class="card-header">
+         <i class="fas fa-code me-2 text-primary">
+         </i>
+         <span>
+          Custom Code
+         </span>
+        </div>
+        <div class="card-body">
+         <div class="mb-3">
+          <label class="form-label">
+           <i class="fab fa-js-square me-1 text-warning">
+           </i>
+           JavaScript Event Handler
+          </label>
+          <select class="form-select form-select-sm mb-2" id="js-event-type">
+           <option value="change">
+            On Change
+           </option>
+           <option value="click">
+            On Click
+           </option>
+           <option value="focus">
+            On Focus
+           </option>
+           <option value="blur">
+            On Blur
+           </option>
+          </select>
+          <textarea class="form-control code-editor" id="element-js-code" placeholder="function(event) { // your code here }" rows="4"></textarea>
+         </div>
+        </div>
+       </div>
+       <div class="property-card mb-3">
+        <div class="card-header">
+         <i class="fas fa-palette me-2 text-primary">
+         </i>
+         <span>
+          Appearance
+         </span>
+        </div>
+        <div class="card-body">
+         <div class="mb-3">
+          <label class="form-label">
+           Custom CSS Classes
+          </label>
+          <div class="input-group input-group-sm">
+           <span class="input-group-text">
+            classes
+           </span>
+           <input class="form-control form-control-sm" id="element-custom-classes" type="text"/>
+          </div>
+         </div>
+         <div class="mb-3">
+          <label class="form-label">
+           Inline Style
+          </label>
+          <div class="input-group input-group-sm">
+           <span class="input-group-text">
+            style
+           </span>
+           <input class="form-control form-control-sm" id="element-inline-style" placeholder="color: blue; font-weight: bold;" type="text"/>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="property-card mb-3">
+        <div class="card-header">
+         <i class="fas fa-random me-2 text-primary">
+         </i>
+         <span>
+          Dynamic Content
+         </span>
+        </div>
+        <div class="card-body">
+         <div class="mb-3">
+          <label class="form-label">
+           Bind to Data Source
+          </label>
+          <select class="form-select form-select-sm" id="element-data-source">
+           <option value="">
+            None
+           </option>
+           <option value="api">
+            External API
+           </option>
+           <option value="variable">
+            Form Variable
+           </option>
+           <option value="calculation">
+            Calculation Result
+           </option>
+          </select>
+         </div>
+         <div class="mt-3" id="data-source-config" style="display: none;">
+          <!-- Dynamic content based on selection -->
+         </div>
+         <!-- Custom CSS Section -->
+         <div class="mt-4 pt-3 border-top">
+          <h6 class="text-muted mb-3"><i class="fas fa-paint-brush me-2"></i>Custom Styling</h6>
+          <div class="mb-3">
+           <label class="form-label" for="element-custom-class">CSS Classes</label>
+           <input type="text" class="form-control form-control-sm" id="element-custom-class" placeholder="e.g. my-class another-class">
+           <small class="text-muted">Add custom CSS classes (space-separated)</small>
+          </div>
+          <div class="mb-3">
+           <label class="form-label" for="element-custom-css">Inline CSS</label>
+           <textarea class="form-control form-control-sm" id="element-custom-css" rows="3" placeholder="e.g. background-color: #f0f0f0; border-radius: 10px;"></textarea>
+           <small class="text-muted">Add custom inline styles</small>
+          </div>
+          <div class="row g-2">
+           <div class="col-6">
+            <label class="form-label" for="element-width">Width</label>
+            <select class="form-select form-select-sm" id="element-width">
+             <option value="">Auto</option>
+             <option value="25%">25%</option>
+             <option value="50%">50%</option>
+             <option value="75%">75%</option>
+             <option value="100%">100%</option>
+            </select>
+           </div>
+           <div class="col-6">
+            <label class="form-label" for="element-margin">Margin</label>
+            <select class="form-select form-select-sm" id="element-margin">
+             <option value="">Default</option>
+             <option value="0">None</option>
+             <option value="0.5rem">Small</option>
+             <option value="1rem">Medium</option>
+             <option value="2rem">Large</option>
+            </select>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="property-help">
+        <i class="fas fa-lightbulb me-2 text-warning">
+        </i>
+        <small>
+         Advanced settings allow for custom behavior and styling.
+        </small>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- JSON Output Modal -->
+  <div aria-hidden="true" class="modal fade" id="jsonModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       Form JSON Output
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="json-output">
+       <pre id="json-content"></pre>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-primary" id="copy-json" type="button">
+       Copy to Clipboard
+      </button>
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+       Close
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Form Preview Modal -->
+  <div aria-hidden="true" class="modal fade" id="previewModal" tabindex="-1">
+   <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       Form Preview
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="device-preview-buttons">
+       <div aria-label="Preview device options" class="btn-group" role="group">
+        <button aria-pressed="true" class="btn btn-outline-primary active" data-device="desktop" type="button">
+         <i class="fas fa-desktop">
+         </i>
+         Desktop
+        </button>
+        <button aria-pressed="false" class="btn btn-outline-primary" data-device="tablet" type="button">
+         <i class="fas fa-tablet-alt">
+         </i>
+         Tablet
+        </button>
+        <button aria-pressed="false" class="btn btn-outline-primary" data-device="mobile" type="button">
+         <i class="fas fa-mobile-alt">
+         </i>
+         Mobile
+        </button>
+       </div>
+      </div>
+      <div class="preview-device-wrapper preview-device-desktop">
+       <div id="preview-container">
+        <!-- Preview content will be generated here -->
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer d-flex justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+       <div class="form-check form-switch mb-0">
+        <input checked="" class="form-check-input" id="preview-show-validation" type="checkbox"/>
+        <label class="form-check-label" for="preview-show-validation">
+         Show Live Validation
+        </label>
+       </div>
+       <div class="form-check form-switch mb-0">
+        <input class="form-check-input" id="preview-show-data" type="checkbox"/>
+        <label class="form-check-label" for="preview-show-data">
+         Show Form Data
+        </label>
+       </div>
+      </div>
+      <div class="d-flex gap-2">
+       <button class="btn btn-outline-secondary" id="print-preview-btn" type="button" title="Print Form">
+        <i class="fas fa-print"></i>
+       </button>
+       <button class="btn btn-outline-info" id="fullscreen-preview-btn" type="button" title="Fullscreen Preview">
+        <i class="fas fa-expand"></i>
+       </button>
+       <button class="btn btn-primary" id="test-submit-btn" type="button">
+        Test Submit
+       </button>
+       <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+        Close
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Fullscreen Preview Overlay -->
+  <div id="fullscreen-preview-overlay" class="fullscreen-preview-overlay" style="display: none;">
+    <div class="fullscreen-preview-toolbar">
+      <div class="d-flex align-items-center gap-3">
+        <h5 class="mb-0 text-white"><i class="fas fa-eye me-2"></i>Form Preview</h5>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-light active" data-device="desktop" title="Desktop"><i class="fas fa-desktop"></i></button>
+          <button class="btn btn-light" data-device="tablet" title="Tablet"><i class="fas fa-tablet-alt"></i></button>
+          <button class="btn btn-light" data-device="mobile" title="Mobile"><i class="fas fa-mobile-alt"></i></button>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light btn-sm" id="exit-fullscreen-btn">
+          <i class="fas fa-compress me-1"></i>Exit Fullscreen
+        </button>
+      </div>
+    </div>
+    <div class="fullscreen-preview-content">
+      <div class="fullscreen-preview-wrapper" id="fullscreen-preview-container">
+        <!-- Fullscreen preview content -->
+      </div>
+    </div>
+    <div class="fullscreen-data-panel" id="fullscreen-data-panel" style="display: none;">
+      <div class="data-panel-header">
+        <h6 class="mb-0"><i class="fas fa-database me-2"></i>Live Form Data</h6>
+        <button class="btn btn-sm btn-link text-white" id="toggle-data-panel">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="data-panel-content">
+        <pre id="live-form-data">{}</pre>
+      </div>
+    </div>
+  </div>
+  <!-- Dependencies Map Modal -->
+  <div aria-hidden="true" class="modal fade" id="dependenciesModal" tabindex="-1">
+   <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+     <div class="modal-header bg-purple text-white" style="background: linear-gradient(135deg, #6f42c1, #e83e8c);">
+      <h5 class="modal-title">
+       <i class="fas fa-project-diagram me-2"></i>Field Dependencies Map
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="dependencies-toolbar mb-3 d-flex justify-content-between align-items-center">
+       <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-primary active" data-view="list" id="dep-view-list">
+         <i class="fas fa-list me-1"></i>List View
+        </button>
+        <button class="btn btn-outline-primary" data-view="diagram" id="dep-view-diagram">
+         <i class="fas fa-sitemap me-1"></i>Diagram View
+        </button>
+       </div>
+       <div class="dependencies-legend d-flex gap-3 small">
+        <span><i class="fas fa-circle text-primary me-1"></i>Source Field</span>
+        <span><i class="fas fa-circle text-success me-1"></i>Dependent Field</span>
+        <span><i class="fas fa-arrow-right text-muted me-1"></i>Shows/Hides</span>
+       </div>
+      </div>
+      <!-- List View -->
+      <div id="dependencies-list-view">
+       <div class="table-responsive">
+        <table class="table table-hover table-sm" id="dependencies-table">
+         <thead class="table-light">
+          <tr>
+           <th style="width: 25%;">Dependent Field</th>
+           <th style="width: 30%;">Depends On</th>
+           <th style="width: 25%;">Condition</th>
+           <th style="width: 20%;">Actions</th>
+          </tr>
+         </thead>
+         <tbody id="dependencies-table-body">
+          <!-- Dependencies will be populated dynamically -->
+         </tbody>
+        </table>
+       </div>
+       <div class="text-center text-muted py-4" id="no-dependencies-msg">
+        <i class="fas fa-unlink fa-3x mb-3 opacity-50"></i>
+        <p>No field dependencies configured.</p>
+        <p class="small">Add conditions to elements using the Properties Panel → Conditions tab.</p>
+       </div>
+      </div>
+      <!-- Diagram View -->
+      <div id="dependencies-diagram-view" style="display: none;">
+       <div class="dependencies-diagram p-4 bg-light rounded" id="dependencies-diagram" style="min-height: 400px; overflow: auto;">
+        <!-- Diagram will be generated dynamically -->
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer justify-content-between">
+      <div class="dependencies-summary small text-muted">
+       <span id="dep-total-count">0</span> dependencies across <span id="dep-element-count">0</span> elements
+      </div>
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Version History Modal -->
+  <div aria-hidden="true" class="modal fade" id="versionHistoryModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-info text-white">
+      <h5 class="modal-title">
+       <i class="fas fa-history me-2"></i>Version History
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+       <p class="text-muted mb-0">
+        <i class="fas fa-info-circle me-1"></i>
+        Versions are saved automatically. Click to preview, then restore if needed.
+       </p>
+       <button class="btn btn-sm btn-outline-primary" id="save-version-btn">
+        <i class="fas fa-save me-1"></i>Save Current Version
+       </button>
+      </div>
+      <div class="version-list" id="version-list">
+       <!-- Versions will be populated dynamically -->
+       <div class="text-center text-muted py-4" id="no-versions-msg">
+        <i class="fas fa-clock fa-3x mb-3 opacity-50"></i>
+        <p>No versions saved yet.</p>
+        <p class="small">Versions are created when you save or auto-save your form.</p>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer justify-content-between">
+      <button class="btn btn-outline-danger" id="clear-versions-btn" type="button">
+       <i class="fas fa-trash me-1"></i>Clear All Versions
+      </button>
+      <div>
+       <span class="text-muted small me-3" id="version-storage-info">Storage: 0 KB</span>
+       <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Form Statistics Modal -->
+  <div aria-hidden="true" class="modal fade" id="formStatsModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-primary text-white">
+      <h5 class="modal-title">
+       <i class="fas fa-chart-bar me-2"></i>Form Statistics
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="row g-3" id="stats-container">
+       <!-- Stats will be populated dynamically -->
+       <div class="col-md-4">
+        <div class="card bg-primary text-white h-100">
+         <div class="card-body text-center">
+          <i class="fas fa-layer-group fa-2x mb-2"></i>
+          <h3 class="mb-0" id="stat-sections">0</h3>
+          <small>Sections</small>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="card bg-success text-white h-100">
+         <div class="card-body text-center">
+          <i class="fas fa-cube fa-2x mb-2"></i>
+          <h3 class="mb-0" id="stat-elements">0</h3>
+          <small>Total Elements</small>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="card bg-danger text-white h-100">
+         <div class="card-body text-center">
+          <i class="fas fa-asterisk fa-2x mb-2"></i>
+          <h3 class="mb-0" id="stat-required">0</h3>
+          <small>Required Fields</small>
+         </div>
+        </div>
+       </div>
+       <div class="col-12">
+        <hr/>
+        <h6 class="text-muted mb-3"><i class="fas fa-list me-2"></i>Elements by Type</h6>
+       </div>
+       <div class="col-md-6">
+        <div class="card h-100">
+         <div class="card-body">
+          <ul class="list-group list-group-flush" id="stat-element-types">
+           <!-- Element types will be populated -->
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6">
+        <div class="card h-100">
+         <div class="card-body">
+          <h6 class="text-muted mb-3"><i class="fas fa-shield-alt me-2"></i>Validation Summary</h6>
+          <ul class="list-group list-group-flush" id="stat-validations">
+           <!-- Validation stats will be populated -->
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="col-12">
+        <div class="card bg-light">
+         <div class="card-body">
+          <div class="row text-center">
+           <div class="col-4">
+            <i class="fas fa-code-branch text-info fa-lg"></i>
+            <p class="mb-0 mt-1"><strong id="stat-conditions">0</strong></p>
+            <small class="text-muted">Conditional Rules</small>
+           </div>
+           <div class="col-4">
+            <i class="fas fa-list-alt text-warning fa-lg"></i>
+            <p class="mb-0 mt-1"><strong id="stat-options">0</strong></p>
+            <small class="text-muted">Total Options</small>
+           </div>
+           <div class="col-4">
+            <i class="fas fa-weight text-secondary fa-lg"></i>
+            <p class="mb-0 mt-1"><strong id="stat-size">0 KB</strong></p>
+            <small class="text-muted">Form Data Size</small>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" id="refresh-stats" type="button">
+       <i class="fas fa-sync-alt me-1"></i>Refresh
+      </button>
+      <button class="btn btn-primary" data-bs-dismiss="modal" type="button">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Templates Modal -->
+  <div aria-hidden="true" class="modal fade" id="templatesModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-gradient" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+      <h5 class="modal-title">
+       <i class="fas fa-magic me-2"></i>Form Templates
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="template-search mb-3">
+       <div class="input-group">
+        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+        <input type="text" class="form-control" id="template-search-input" placeholder="Search templates...">
+       </div>
+      </div>
+      <div class="template-categories mb-3">
+       <div class="btn-group btn-group-sm flex-wrap" role="group">
+        <button type="button" class="btn btn-outline-primary active template-filter" data-category="all">All</button>
+        <button type="button" class="btn btn-outline-primary template-filter" data-category="business">Business</button>
+        <button type="button" class="btn btn-outline-primary template-filter" data-category="feedback">Feedback</button>
+        <button type="button" class="btn btn-outline-primary template-filter" data-category="registration">Registration</button>
+        <button type="button" class="btn btn-outline-primary template-filter" data-category="application">Application</button>
+       </div>
+      </div>
+      <div class="row template-grid g-3" id="template-grid">
+       <div class="col-md-4">
+        <div class="template-item" data-template="contact" data-category="business">
+         <div class="template-icon">
+          <i class="fas fa-address-card fa-2x text-primary"></i>
+         </div>
+         <h6>Contact Form</h6>
+         <p class="small text-muted mb-2">Basic contact form with name, email, subject, and message fields.</p>
+         <span class="badge bg-light text-dark">5 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="survey" data-category="feedback">
+         <div class="template-icon">
+          <i class="fas fa-poll fa-2x text-success"></i>
+         </div>
+         <h6>Customer Survey</h6>
+         <p class="small text-muted mb-2">Feedback form with ratings and multiple choice questions.</p>
+         <span class="badge bg-light text-dark">6 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="registration" data-category="registration">
+         <div class="template-icon">
+          <i class="fas fa-user-plus fa-2x text-info"></i>
+         </div>
+         <h6>User Registration</h6>
+         <p class="small text-muted mb-2">Registration with personal details and account setup.</p>
+         <span class="badge bg-light text-dark">8 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="event" data-category="registration">
+         <div class="template-icon">
+          <i class="fas fa-calendar-day fa-2x text-warning"></i>
+         </div>
+         <h6>Event Registration</h6>
+         <p class="small text-muted mb-2">Event signup with attendee information and preferences.</p>
+         <span class="badge bg-light text-dark">7 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="application" data-category="application">
+         <div class="template-icon">
+          <i class="fas fa-file-alt fa-2x text-danger"></i>
+         </div>
+         <h6>Job Application</h6>
+         <p class="small text-muted mb-2">Job application form with experience and education sections.</p>
+         <span class="badge bg-light text-dark">10 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="feedback" data-category="feedback">
+         <div class="template-icon">
+          <i class="fas fa-comment-dots fa-2x text-purple" style="color: #6f42c1;"></i>
+         </div>
+         <h6>Feedback Form</h6>
+         <p class="small text-muted mb-2">Simple feedback collection with rating and comments.</p>
+         <span class="badge bg-light text-dark">4 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="order" data-category="business">
+         <div class="template-icon">
+          <i class="fas fa-shopping-cart fa-2x text-success"></i>
+         </div>
+         <h6>Order Form</h6>
+         <p class="small text-muted mb-2">Product order form with quantity and shipping details.</p>
+         <span class="badge bg-light text-dark">9 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="newsletter" data-category="business">
+         <div class="template-icon">
+          <i class="fas fa-envelope-open-text fa-2x text-info"></i>
+         </div>
+         <h6>Newsletter Signup</h6>
+         <p class="small text-muted mb-2">Email subscription with interest preferences.</p>
+         <span class="badge bg-light text-dark">3 fields</span>
+        </div>
+       </div>
+       <div class="col-md-4">
+        <div class="template-item" data-template="support" data-category="business">
+         <div class="template-icon">
+          <i class="fas fa-headset fa-2x text-primary"></i>
+         </div>
+         <h6>Support Request</h6>
+         <p class="small text-muted mb-2">Technical support ticket with priority and category.</p>
+         <span class="badge bg-light text-dark">6 fields</span>
+        </div>
+       </div>
+      </div>
+      <div class="no-templates-msg text-center py-4" id="no-templates-msg" style="display: none;">
+       <i class="fas fa-search fa-2x text-muted mb-2"></i>
+       <p class="text-muted">No templates found matching your search.</p>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+       Cancel
+      </button>
+      <button class="btn btn-primary" disabled="" id="apply-template" type="button">
+       <i class="fas fa-magic me-1"></i>Apply Template
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Import JSON Modal -->
+  <div aria-hidden="true" class="modal fade" id="importJsonModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-primary text-white">
+      <h5 class="modal-title">
+       <i class="fas fa-file-import me-2"></i>Import Form from JSON
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="alert alert-info mb-3">
+       <i class="fas fa-info-circle me-2"></i>
+       Import a form from a JSON file exported from this form builder or a compatible format.
+      </div>
+      
+      <!-- Drag & Drop Zone -->
+      <div class="import-drop-zone mb-3" id="import-drop-zone">
+       <div class="drop-zone-content">
+        <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+        <h5>Drag & drop your JSON file here</h5>
+        <p class="text-muted mb-3">or</p>
+        <button class="btn btn-outline-primary" id="import-file-btn" type="button">
+         <i class="fas fa-folder-open me-2"></i>Browse Files
+        </button>
+        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;">
+       </div>
+      </div>
+      
+      <!-- File Info (shown after file selected) -->
+      <div class="import-file-info" id="import-file-info" style="display: none;">
+       <div class="card">
+        <div class="card-body">
+         <div class="d-flex align-items-center">
+          <i class="fas fa-file-code fa-2x text-primary me-3"></i>
+          <div class="flex-grow-1">
+           <h6 class="mb-0" id="import-file-name">filename.json</h6>
+           <small class="text-muted" id="import-file-size">0 KB</small>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" id="import-clear-file" type="button">
+           <i class="fas fa-times"></i>
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+      
+      <!-- Preview (shown after parsing) -->
+      <div class="import-preview mt-3" id="import-preview" style="display: none;">
+       <h6><i class="fas fa-eye me-2"></i>Form Preview</h6>
+       <div class="card">
+        <div class="card-body">
+         <div class="row">
+          <div class="col-md-6">
+           <p class="mb-1"><strong>Form Title:</strong> <span id="preview-title">-</span></p>
+           <p class="mb-1"><strong>Sections:</strong> <span id="preview-sections">0</span></p>
+          </div>
+          <div class="col-md-6">
+           <p class="mb-1"><strong>Elements:</strong> <span id="preview-elements">0</span></p>
+           <p class="mb-1"><strong>File Format:</strong> <span id="preview-format" class="badge bg-success">Valid</span></p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      
+      <!-- JSON Paste Input -->
+      <div class="json-paste-section mt-3">
+       <div class="d-flex align-items-center mb-2">
+        <hr class="flex-grow-1">
+        <span class="px-3 text-muted small">OR paste JSON directly</span>
+        <hr class="flex-grow-1">
+       </div>
+       <div class="form-floating">
+        <textarea class="form-control" id="import-json-textarea" placeholder="Paste JSON here" style="height: 150px; font-family: monospace; font-size: 12px;"></textarea>
+        <label for="import-json-textarea">Paste JSON content here</label>
+       </div>
+       <button class="btn btn-outline-primary btn-sm mt-2" id="parse-pasted-json" type="button">
+        <i class="fas fa-check me-1"></i>Parse JSON
+       </button>
+      </div>
+      
+      <!-- Import Options -->
+      <div class="import-options mt-3">
+       <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="import-replace" checked>
+        <label class="form-check-label" for="import-replace">
+         Replace current form (uncheck to merge)
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+      <button class="btn btn-primary" id="confirm-import" type="button" disabled>
+       <i class="fas fa-file-import me-1"></i>Import Form
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  
+  <!-- AI Form Generator Modal -->
+  <div aria-hidden="true" class="modal fade" id="aiGeneratorModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+      <h5 class="modal-title text-white">
+       <i class="fas fa-robot me-2"></i>AI Form Generator
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <div class="alert alert-info border-0" style="background: linear-gradient(135deg, #e0e7ff 0%, #f0e6ff 100%);">
+       <i class="fas fa-magic me-2"></i>
+       <strong>Describe your form in plain English</strong> and AI will generate it for you!
+      </div>
+      
+      <!-- API Configuration -->
+      <div class="card border-0 mb-4" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+       <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+         <label class="form-label fw-bold text-white mb-0">
+          <i class="fas fa-key me-2"></i>AI API Configuration
+         </label>
+         <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#api-config-collapse">
+          <i class="fas fa-cog"></i>
+         </button>
+        </div>
+        <div class="collapse show" id="api-config-collapse">
+         <div class="row g-3">
+          <div class="col-md-6">
+           <label class="form-label text-light small">API Provider</label>
+           <select class="form-select form-select-sm" id="ai-api-provider">
+            <option value="openai">OpenAI (GPT-4/3.5)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="google">Google (Gemini)</option>
+            <option value="groq">Groq (Llama/Mixtral)</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
+           </select>
+          </div>
+          <div class="col-md-6">
+           <label class="form-label text-light small">Model</label>
+           <select class="form-select form-select-sm" id="ai-api-model">
+            <option value="gpt-4o-mini">GPT-4o Mini (Fast & Cheap)</option>
+            <option value="gpt-4o">GPT-4o (Best)</option>
+            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+           </select>
+          </div>
+          <div class="col-12">
+           <label class="form-label text-light small">API Key</label>
+           <div class="input-group input-group-sm">
+            <input type="password" class="form-control" id="ai-api-key" placeholder="sk-... or your API key">
+            <button class="btn btn-outline-light" type="button" id="toggle-api-key">
+             <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn btn-outline-success" type="button" id="save-api-key" title="Save to browser">
+             <i class="fas fa-save"></i>
+            </button>
+           </div>
+           <div class="form-text text-light opacity-75">
+            <i class="fas fa-lock me-1"></i>Your API key is stored locally in your browser only.
+           </div>
+          </div>
+          <div class="col-12" id="custom-endpoint-wrapper" style="display: none;">
+           <label class="form-label text-light small">Custom API Endpoint</label>
+           <input type="text" class="form-control form-control-sm" id="ai-api-endpoint" placeholder="https://api.example.com/v1/chat/completions">
+          </div>
+         </div>
+        </div>
+       </div>
+       
+       <!-- API Key Help Text -->
+       <div class="alert alert-info mt-2 mb-0" id="ai-api-help" style="display: none;">
+        <small>
+         <i class="fas fa-info-circle me-1"></i>
+         <strong>Get your free API key:</strong>
+         <span id="api-help-text"></span>
+        </small>
+       </div>
+      </div>
+      
+      <!-- Description Input -->
+      <div class="mb-4">
+       <label class="form-label fw-bold">Form Description</label>
+       <textarea class="form-control" id="ai-form-description" rows="5" 
+         placeholder="Example: Create a job application form with fields for full name, email address, phone number, position applying for (dropdown with options: Developer, Designer, Manager, Sales), years of experience (number), upload resume (file), cover letter (text area), and availability date. Make email, name and resume required."></textarea>
+       <div class="form-text">
+        <i class="fas fa-lightbulb text-warning me-1"></i>
+        Tip: Be specific about field types, options for dropdowns, and which fields should be required.
+       </div>
+      </div>
+      
+      <!-- Quick Examples -->
+      <div class="mb-4">
+       <label class="form-label fw-bold">Quick Examples</label>
+       <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="contact">
+         <i class="fas fa-envelope me-1"></i>Contact Form
+        </button>
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="registration">
+         <i class="fas fa-user-plus me-1"></i>Registration Form
+        </button>
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="feedback">
+         <i class="fas fa-comment me-1"></i>Feedback Form
+        </button>
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="order">
+         <i class="fas fa-shopping-cart me-1"></i>Order Form
+        </button>
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="survey">
+         <i class="fas fa-poll me-1"></i>Survey Form
+        </button>
+        <button class="btn btn-outline-secondary btn-sm ai-example-btn" data-example="booking">
+         <i class="fas fa-calendar-check me-1"></i>Booking Form
+        </button>
+        <button class="btn btn-outline-primary btn-sm ai-example-btn" data-example="dependent">
+         <i class="fas fa-link me-1"></i>Dependent Dropdowns
+        </button>
+       </div>
+      </div>
+      
+      <!-- Generation Options -->
+      <div class="card bg-light border-0">
+       <div class="card-body">
+        <label class="form-label fw-bold mb-3">Generation Options</label>
+        <div class="row">
+         <div class="col-md-6">
+          <div class="form-check mb-2">
+           <input class="form-check-input" type="checkbox" id="ai-add-validation" checked>
+           <label class="form-check-label" for="ai-add-validation">
+            <i class="fas fa-check-circle text-success me-1"></i>Add field validations
+           </label>
+          </div>
+          <div class="form-check mb-2">
+           <input class="form-check-input" type="checkbox" id="ai-add-placeholders" checked>
+           <label class="form-check-label" for="ai-add-placeholders">
+            <i class="fas fa-font text-primary me-1"></i>Generate placeholders
+           </label>
+          </div>
+         </div>
+         <div class="col-md-6">
+          <div class="form-check mb-2">
+           <input class="form-check-input" type="checkbox" id="ai-replace-form" checked>
+           <label class="form-check-label" for="ai-replace-form">
+            <i class="fas fa-sync text-warning me-1"></i>Replace current form
+           </label>
+          </div>
+          <div class="form-check mb-2">
+           <input class="form-check-input" type="checkbox" id="ai-add-header">
+           <label class="form-check-label" for="ai-add-header">
+            <i class="fas fa-heading text-info me-1"></i>Add form header
+           </label>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      
+      <!-- Generation Progress (hidden by default) -->
+      <div class="ai-generation-progress mt-4" id="ai-generation-progress" style="display: none;">
+       <div class="text-center py-4">
+        <div class="spinner-border text-primary mb-3" role="status">
+         <span class="visually-hidden">Generating...</span>
+        </div>
+        <p class="mb-0 text-muted" id="ai-generation-status">Analyzing your description...</p>
+       </div>
+      </div>
+      
+      <!-- Error Display -->
+      <div class="alert alert-danger mt-3" id="ai-error-display" style="display: none;">
+       <i class="fas fa-exclamation-triangle me-2"></i>
+       <span id="ai-error-message"></span>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" id="ai-fallback-btn" type="button" title="Use local parsing without API">
+       <i class="fas fa-bolt me-1"></i>Quick Generate (No API)
+      </button>
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+      <button class="btn btn-primary" id="ai-generate-form-btn" type="button" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+       <i class="fas fa-robot me-1"></i>Generate with AI
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  
+  <!-- Context Menu -->
+  <div id="context-menu" class="context-menu" style="display: none;">
+    <ul class="context-menu-list">
+      <li class="context-menu-item" data-action="cut"><i class="fas fa-cut me-2"></i>Cut<span class="shortcut">Ctrl+X</span></li>
+      <li class="context-menu-item" data-action="copy"><i class="fas fa-copy me-2"></i>Copy<span class="shortcut">Ctrl+C</span></li>
+      <li class="context-menu-item" data-action="paste"><i class="fas fa-paste me-2"></i>Paste<span class="shortcut">Ctrl+V</span></li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="duplicate"><i class="fas fa-clone me-2"></i>Duplicate<span class="shortcut">Ctrl+D</span></li>
+      <li class="context-menu-item" data-action="delete"><i class="fas fa-trash me-2"></i>Delete<span class="shortcut">Del</span></li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="move-up"><i class="fas fa-arrow-up me-2"></i>Move Up</li>
+      <li class="context-menu-item" data-action="move-down"><i class="fas fa-arrow-down me-2"></i>Move Down</li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="lock" id="ctx-lock"><i class="fas fa-lock me-2"></i>Lock Element</li>
+      <li class="context-menu-item" data-action="unlock" id="ctx-unlock" style="display:none;"><i class="fas fa-unlock me-2"></i>Unlock Element</li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="properties"><i class="fas fa-cog me-2"></i>Properties</li>
+      <li class="context-menu-item" data-action="conditions"><i class="fas fa-code-branch me-2"></i>Conditions</li>
+    </ul>
+  </div>
+  
+  <!-- Canvas Context Menu -->
+  <div id="canvas-context-menu" class="context-menu" style="display: none;">
+    <ul class="context-menu-list">
+      <li class="context-menu-item" data-action="paste"><i class="fas fa-paste me-2"></i>Paste<span class="shortcut">Ctrl+V</span></li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="add-input"><i class="fas fa-font me-2"></i>Add Text Input</li>
+      <li class="context-menu-item" data-action="add-textarea"><i class="fas fa-align-left me-2"></i>Add Textarea</li>
+      <li class="context-menu-item" data-action="add-select"><i class="fas fa-caret-square-down me-2"></i>Add Dropdown</li>
+      <li class="context-menu-divider"></li>
+      <li class="context-menu-item" data-action="clear-section"><i class="fas fa-eraser me-2"></i>Clear Section</li>
+      <li class="context-menu-item" data-action="select-all"><i class="fas fa-check-double me-2"></i>Select All<span class="shortcut">Ctrl+A</span></li>
+    </ul>
+  </div>
+  
+  <!-- Form Settings Modal -->
+  <div aria-hidden="true" class="modal fade" id="settingsModal" tabindex="-1">
+   <div class="modal-dialog">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       Form Settings
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="mb-3">
+       <label class="form-label" for="form-title">
+        Form Title
+       </label>
+       <input class="form-control" id="form-title" placeholder="Enter form title" type="text"/>
+      </div>
+      <div class="mb-3">
+       <label class="form-label" for="form-description">
+        Form Description
+       </label>
+       <textarea class="form-control" id="form-description" placeholder="Enter form description" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Form Theme
+       </label>
+       <div class="theme-options">
+        <span class="theme-option selected" data-theme="blue" style="background-color: #0d6efd;" title="Blue">
+        </span>
+        <span class="theme-option" data-theme="green" style="background-color: #198754;" title="Green">
+        </span>
+        <span class="theme-option" data-theme="red" style="background-color: #dc3545;" title="Red">
+        </span>
+        <span class="theme-option" data-theme="orange" style="background-color: #fd7e14;" title="Orange">
+        </span>
+        <span class="theme-option" data-theme="purple" style="background-color: #6610f2;" title="Purple">
+        </span>
+        <span class="theme-option" data-theme="dark" style="background-color: #212529;" title="Dark">
+        </span>
+       </div>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Form Width
+       </label>
+       <select class="form-select" id="form-width">
+        <option value="narrow">
+         Narrow (500px)
+        </option>
+        <option selected="" value="medium">
+         Medium (800px)
+        </option>
+        <option value="wide">
+         Wide (1200px)
+        </option>
+        <option value="full">
+         Full Width
+        </option>
+       </select>
+      </div>
+      <div class="mb-3">
+       <div class="form-check form-switch">
+        <input checked="" class="form-check-input" id="form-show-progress" type="checkbox"/>
+        <label class="form-check-label" for="form-show-progress">
+         Show Progress Bar (Multi-step forms)
+        </label>
+       </div>
+      </div>
+      <div class="mb-3">
+       <div class="form-check form-switch">
+        <input checked="" class="form-check-input" id="form-submit-button" type="checkbox"/>
+        <label class="form-check-label" for="form-submit-button">
+         Show Submit Button
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+       Cancel
+      </button>
+      <button class="btn btn-primary" id="apply-settings" type="button">
+       Apply Settings
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Save Form Modal -->
+  <div aria-hidden="true" class="modal fade" id="saveFormModal" tabindex="-1">
+   <div class="modal-dialog">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       Save Form
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="mb-3">
+       <label class="form-label" for="save-form-name">
+        Form Name
+       </label>
+       <input class="form-control" id="save-form-name" placeholder="My Form" type="text"/>
+      </div>
+      <div class="mb-3">
+       <label class="form-label" for="save-form-description">
+        Description (optional)
+       </label>
+       <textarea class="form-control" id="save-form-description" rows="2"></textarea>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+       Cancel
+      </button>
+      <button class="btn btn-primary" id="confirm-save-form" type="button">
+       Save Form
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Load Form Modal -->
+  <div aria-hidden="true" class="modal fade" id="loadFormModal" tabindex="-1">
+   <div class="modal-dialog">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       Load Saved Form
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div id="saved-forms-list">
+       <!-- Saved forms will be listed here -->
+       <p class="text-muted text-center no-saved-forms">
+        No saved forms found
+       </p>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-primary" id="import-form-btn" type="button">
+       Import from File
+      </button>
+      <input accept=".json" id="import-form-file" style="display:none" type="file"/>
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+       Cancel
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js">
+  </script>
+  <!-- Bulk Actions Floating Bar -->
+  <div class="bulk-actions-bar" id="bulk-actions-bar" style="display: none;">
+   <div class="container-fluid">
+    <div class="d-flex align-items-center justify-content-between">
+     <div class="d-flex align-items-center">
+      <span class="badge bg-primary me-3" id="bulk-selected-count">0 selected</span>
+      <button class="btn btn-sm btn-outline-light me-2" id="bulk-select-all" title="Select All">
+       <i class="fas fa-check-square me-1"></i>Select All
+      </button>
+      <button class="btn btn-sm btn-outline-light" id="bulk-deselect-all" title="Deselect All">
+       <i class="fas fa-square me-1"></i>Deselect All
+      </button>
+     </div>
+     <div class="bulk-actions d-flex align-items-center">
+      <button class="btn btn-sm btn-info me-2" id="bulk-duplicate" title="Duplicate Selected">
+       <i class="fas fa-copy me-1"></i>Duplicate
+      </button>
+      <button class="btn btn-sm btn-warning me-2" id="bulk-move-section" title="Move to Section">
+       <i class="fas fa-arrows-alt me-1"></i>Move
+      </button>
+      <button class="btn btn-sm btn-danger me-2" id="bulk-delete" title="Delete Selected">
+       <i class="fas fa-trash me-1"></i>Delete
+      </button>
+      <button class="btn btn-sm btn-secondary" id="bulk-cancel" title="Exit Bulk Mode">
+       <i class="fas fa-times me-1"></i>Cancel
+      </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Collaboration Modal -->
+  <div aria-hidden="true" class="modal fade" id="collaborationModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-primary text-white">
+      <h5 class="modal-title">
+       <i class="fas fa-users me-2"></i>Collaboration & Sharing
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <!-- Share Link Section -->
+      <div class="collab-section mb-4">
+       <h6 class="collab-section-title">
+        <i class="fas fa-link me-2"></i>Share Link
+       </h6>
+       <p class="text-muted small">Generate a shareable link to your form. Others can view or edit based on permissions.</p>
+       <div class="input-group mb-3">
+        <input type="text" class="form-control" id="share-link-input" readonly placeholder="Click 'Generate Link' to create a share link">
+        <button class="btn btn-outline-primary" type="button" id="copy-share-link" disabled>
+         <i class="fas fa-copy"></i>
+        </button>
+       </div>
+       <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+         <label class="form-label small">Permission Level</label>
+         <select class="form-select form-select-sm" id="share-permission">
+          <option value="view">View Only</option>
+          <option value="comment">Can Comment</option>
+          <option value="edit">Can Edit</option>
+         </select>
+        </div>
+        <div class="col-md-4">
+         <label class="form-label small">Expiry</label>
+         <select class="form-select form-select-sm" id="share-expiry">
+          <option value="never">Never</option>
+          <option value="24h">24 Hours</option>
+          <option value="7d">7 Days</option>
+          <option value="30d">30 Days</option>
+         </select>
+        </div>
+        <div class="col-md-4">
+         <button class="btn btn-primary w-100" id="generate-share-link">
+          <i class="fas fa-link me-1"></i>Generate Link
+         </button>
+        </div>
+       </div>
+      </div>
+
+      <!-- Export for Collaboration Section -->
+      <div class="collab-section mb-4">
+       <h6 class="collab-section-title">
+        <i class="fas fa-file-export me-2"></i>Export for Collaboration
+       </h6>
+       <p class="text-muted small">Export your form with additional metadata for team collaboration.</p>
+       <div class="row g-3">
+        <div class="col-md-6">
+         <div class="collab-export-option" id="export-with-comments">
+          <i class="fas fa-comments fa-2x mb-2 text-primary"></i>
+          <h6>With Comments</h6>
+          <p class="small text-muted mb-2">Include all comments and annotations</p>
+          <button class="btn btn-sm btn-outline-primary">Export</button>
+         </div>
+        </div>
+        <div class="col-md-6">
+         <div class="collab-export-option" id="export-with-history">
+          <i class="fas fa-history fa-2x mb-2 text-info"></i>
+          <h6>With Version History</h6>
+          <p class="small text-muted mb-2">Include change log and history</p>
+          <button class="btn btn-sm btn-outline-info">Export</button>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Active Sessions (Mock) -->
+      <div class="collab-section">
+       <h6 class="collab-section-title">
+        <i class="fas fa-user-circle me-2"></i>Current Editors
+       </h6>
+       <div class="collab-users">
+        <div class="collab-user-item">
+         <div class="collab-user-avatar" style="background: #3498db;">Y</div>
+         <div class="collab-user-info">
+          <span class="collab-user-name">You (Owner)</span>
+          <span class="collab-user-status text-success"><i class="fas fa-circle fa-xs me-1"></i>Active now</span>
+         </div>
+        </div>
+        <div class="collab-user-placeholder">
+         <i class="fas fa-user-plus text-muted"></i>
+         <span class="text-muted small">Share the link above to invite collaborators</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Comments Modal -->
+  <div aria-hidden="true" class="modal fade" id="commentsModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header bg-warning">
+      <h5 class="modal-title">
+       <i class="fas fa-comments me-2"></i>Comments & Notes
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <!-- Add Comment Section -->
+      <div class="add-comment-section mb-4">
+       <h6><i class="fas fa-plus-circle me-2"></i>Add New Comment</h6>
+       <div class="row g-3">
+        <div class="col-md-4">
+         <label class="form-label small">Attach to Element</label>
+         <select class="form-select form-select-sm" id="comment-element">
+          <option value="general">General (Form-wide)</option>
+          <!-- Populated dynamically -->
+         </select>
+        </div>
+        <div class="col-md-8">
+         <label class="form-label small">Comment Type</label>
+         <div class="btn-group w-100" role="group">
+          <input type="radio" class="btn-check" name="comment-type" id="type-comment" value="comment" checked>
+          <label class="btn btn-outline-primary btn-sm" for="type-comment"><i class="fas fa-comment me-1"></i>Comment</label>
+          <input type="radio" class="btn-check" name="comment-type" id="type-suggestion" value="suggestion">
+          <label class="btn btn-outline-success btn-sm" for="type-suggestion"><i class="fas fa-lightbulb me-1"></i>Suggestion</label>
+          <input type="radio" class="btn-check" name="comment-type" id="type-issue" value="issue">
+          <label class="btn btn-outline-danger btn-sm" for="type-issue"><i class="fas fa-exclamation-triangle me-1"></i>Issue</label>
+         </div>
+        </div>
+       </div>
+       <div class="mt-3">
+        <textarea class="form-control" id="comment-text" rows="3" placeholder="Write your comment..."></textarea>
+       </div>
+       <div class="mt-2 text-end">
+        <button class="btn btn-primary" id="add-comment-btn">
+         <i class="fas fa-paper-plane me-1"></i>Add Comment
+        </button>
+       </div>
+      </div>
+
+      <hr>
+
+      <!-- Comments List -->
+      <div class="comments-list-section">
+       <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0"><i class="fas fa-list me-2"></i>All Comments</h6>
+        <div class="btn-group btn-group-sm">
+         <button class="btn btn-outline-secondary active comment-filter" data-filter="all">All</button>
+         <button class="btn btn-outline-secondary comment-filter" data-filter="comment">Comments</button>
+         <button class="btn btn-outline-secondary comment-filter" data-filter="suggestion">Suggestions</button>
+         <button class="btn btn-outline-secondary comment-filter" data-filter="issue">Issues</button>
+        </div>
+       </div>
+       <div id="comments-list">
+        <div class="text-center text-muted py-4" id="no-comments-msg">
+         <i class="fas fa-comment-slash fa-2x mb-2"></i>
+         <p class="mb-0">No comments yet. Be the first to add one!</p>
+        </div>
+        <!-- Comments will be added here dynamically -->
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer justify-content-between">
+      <div>
+       <span class="badge bg-secondary" id="comment-count">0 comments</span>
+      </div>
+      <div>
+       <button class="btn btn-outline-danger btn-sm" id="clear-all-comments" style="display: none;">
+        <i class="fas fa-trash me-1"></i>Clear All
+       </button>
+       <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Accessibility Audit Modal -->
+  <div aria-hidden="true" class="modal fade" id="accessibilityModal" tabindex="-1">
+   <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+     <div class="modal-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+      <h5 class="modal-title text-white">
+       <i class="fas fa-universal-access me-2"></i>Accessibility Audit
+      </h5>
+      <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <!-- Audit Summary -->
+      <div class="a11y-summary mb-4">
+       <div class="row text-center">
+        <div class="col-md-3">
+         <div class="a11y-score-circle" id="a11y-score">
+          <span class="score-value">--</span>
+          <span class="score-label">Score</span>
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="a11y-stat">
+          <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+          <div class="stat-value" id="a11y-passed">0</div>
+          <div class="stat-label">Passed</div>
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="a11y-stat">
+          <i class="fas fa-exclamation-triangle text-warning fa-2x mb-2"></i>
+          <div class="stat-value" id="a11y-warnings">0</div>
+          <div class="stat-label">Warnings</div>
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="a11y-stat">
+          <i class="fas fa-times-circle text-danger fa-2x mb-2"></i>
+          <div class="stat-value" id="a11y-errors">0</div>
+          <div class="stat-label">Errors</div>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Run Audit Button -->
+      <div class="text-center mb-4">
+       <button class="btn btn-success btn-lg" id="run-a11y-audit">
+        <i class="fas fa-play me-2"></i>Run Accessibility Audit
+       </button>
+      </div>
+
+      <!-- Audit Results -->
+      <div id="a11y-results" style="display: none;">
+       <h6 class="mb-3"><i class="fas fa-clipboard-list me-2"></i>Audit Results</h6>
+       <div id="a11y-issues-list">
+        <!-- Issues will be populated here -->
+       </div>
+      </div>
+
+      <!-- Accessibility Tips -->
+      <div class="a11y-tips mt-4">
+       <h6 class="mb-3"><i class="fas fa-lightbulb me-2"></i>Accessibility Best Practices</h6>
+       <div class="accordion" id="a11yTipsAccordion">
+        <div class="accordion-item">
+         <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip1">
+           <i class="fas fa-tag me-2 text-primary"></i>Use Descriptive Labels
+          </button>
+         </h2>
+         <div id="tip1" class="accordion-collapse collapse" data-bs-parent="#a11yTipsAccordion">
+          <div class="accordion-body">
+           Every form field should have a clear, descriptive label that explains what information is expected. Avoid generic labels like "Enter here".
+          </div>
+         </div>
+        </div>
+        <div class="accordion-item">
+         <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip2">
+           <i class="fas fa-asterisk me-2 text-danger"></i>Mark Required Fields
+          </button>
+         </h2>
+         <div id="tip2" class="accordion-collapse collapse" data-bs-parent="#a11yTipsAccordion">
+          <div class="accordion-body">
+           Clearly indicate which fields are required. Use both visual indicators (asterisk) and screen reader announcements (aria-required).
+          </div>
+         </div>
+        </div>
+        <div class="accordion-item">
+         <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip3">
+           <i class="fas fa-info-circle me-2 text-info"></i>Provide Help Text
+          </button>
+         </h2>
+         <div id="tip3" class="accordion-collapse collapse" data-bs-parent="#a11yTipsAccordion">
+          <div class="accordion-body">
+           Add placeholder text or help text to guide users on the expected format. For example, "MM/DD/YYYY" for date fields.
+          </div>
+         </div>
+        </div>
+        <div class="accordion-item">
+         <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tip4">
+           <i class="fas fa-palette me-2 text-warning"></i>Ensure Color Contrast
+          </button>
+         </h2>
+         <div id="tip4" class="accordion-collapse collapse" data-bs-parent="#a11yTipsAccordion">
+          <div class="accordion-body">
+           Maintain a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text. Don't rely on color alone to convey information.
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-primary" id="export-a11y-report">
+       <i class="fas fa-download me-1"></i>Export Report
+      </button>
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Move to Section Modal -->
+  <div aria-hidden="true" class="modal fade" id="moveSectionModal" tabindex="-1">
+   <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title"><i class="fas fa-arrows-alt me-2"></i>Move to Section</h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+     </div>
+     <div class="modal-body">
+      <label class="form-label">Select target section:</label>
+      <select class="form-select" id="bulk-target-section">
+       <!-- Populated dynamically -->
+      </select>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+      <button class="btn btn-primary" id="bulk-move-confirm" type="button">Move</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js">
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Form Builder Modules -->
+  <script src="js/alerts.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/dragdrop.js"></script>
+  <script src="js/elements.js"></script>
+  <script src="js/properties.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+   $(document).ready(function() {
+       // Template selection modal handler
+       initializeTemplateSelection();
+   });
+   
+   /**
+    * Initializes the template selection modal with event handlers
+    * Shows the modal on startup if no form data exists in localStorage
+    */
+   function initializeTemplateSelection() {
+       const templateSelectionModal = new bootstrap.Modal(document.getElementById('templateSelectionModal'), {
+           backdrop: 'static',
+           keyboard: false
+       });
+       
+       // Check if user has existing forms or has dismissed the modal
+       const hasExistingForm = localStorage.getItem('formBuilder_lastForm');
+       const templateShownOnce = sessionStorage.getItem('templateSelectionShown');
+       
+       // Show modal only on fresh start
+       if (!hasExistingForm && !templateShownOnce) {
+           templateSelectionModal.show();
+           sessionStorage.setItem('templateSelectionShown', 'true');
+       }
+       
+       // Handle template card clicks
+       $('.template-card').on('click', function() {
+           const template = $(this).data('template');
+           selectTemplate(template);
+           templateSelectionModal.hide();
+       });
+       
+       // Handle template button clicks
+       $('.template-card button').on('click', function(e) {
+           e.stopPropagation();
+           const template = $(this).closest('.template-card').data('template');
+           selectTemplate(template);
+           templateSelectionModal.hide();
+       });
+   }
+   
+   /**
+    * Loads a selected template and initializes the form builder
+    * @param {string} templateType - The template type to load
+    */
+   function selectTemplate(templateType) {
+       // Clear canvas first
+       formElements = {};
+       formSections = { 1: { title: "Section 1", elements: [] } };
+       elementCounter = 0;
+       currentSectionId = 1;
+       
+       // Show loading toast
+       showToast('Loading template...', 'info');
+       
+       // Load template data based on type
+       const templates = {
+           blank: {
+               title: "Blank Form",
+               sections: [{ id: 1, title: "Section 1", elements: [] }],
+               elements: {}
+           },
+           contact: {
+               title: "Contact Form",
+               sections: [{ id: 1, title: "Contact Information", elements: ['element-1', 'element-2', 'element-3', 'element-4', 'element-5'] }],
+               elements: {
+                   'element-1': { id: 'element-1', type: 'header', tag: 'h3', label: 'Contact Us', content: 'Contact Us', section: 1 },
+                   'element-2': { id: 'element-2', type: 'input', attributes: { type: 'text', name: 'name', placeholder: 'Full Name' }, label: 'Full Name', required: true, section: 1 },
+                   'element-3': { id: 'element-3', type: 'input', attributes: { type: 'email', name: 'email', placeholder: 'Email Address' }, label: 'Email Address', required: true, section: 1 },
+                   'element-4': { id: 'element-4', type: 'input', attributes: { type: 'tel', name: 'phone', placeholder: 'Phone Number' }, label: 'Phone Number', required: false, section: 1 },
+                   'element-5': { id: 'element-5', type: 'textarea', attributes: { name: 'message', placeholder: 'Your Message' }, label: 'Message', required: true, section: 1 }
+               }
+           },
+           registration: {
+               title: "Registration Form",
+               sections: [{ id: 1, title: "Account Details", elements: ['element-1', 'element-2', 'element-3', 'element-4', 'element-5', 'element-6'] }],
+               elements: {
+                   'element-1': { id: 'element-1', type: 'header', tag: 'h3', label: 'Create Account', content: 'Create Account', section: 1 },
+                   'element-2': { id: 'element-2', type: 'input', attributes: { type: 'email', name: 'email' }, label: 'Email Address', required: true, section: 1 },
+                   'element-3': { id: 'element-3', type: 'input', attributes: { type: 'password', name: 'password' }, label: 'Password', required: true, section: 1 },
+                   'element-4': { id: 'element-4', type: 'input', attributes: { type: 'password', name: 'confirm_password' }, label: 'Confirm Password', required: true, section: 1 },
+                   'element-5': { id: 'element-5', type: 'checkbox', label: 'Terms & Conditions', options: [{ value: 'agree', displayValue: 'I agree to the terms' }], required: true, section: 1 },
+                   'element-6': { id: 'element-6', type: 'button', label: 'Register', attributes: { type: 'submit' }, section: 1 }
+               }
+           },
+           survey: {
+               title: "Survey Form",
+               sections: [{ id: 1, title: "Feedback Survey", elements: ['element-1', 'element-2', 'element-3', 'element-4'] }],
+               elements: {
+                   'element-1': { id: 'element-1', type: 'header', tag: 'h3', label: 'Customer Satisfaction Survey', content: 'Customer Satisfaction Survey', section: 1 },
+                   'element-2': { id: 'element-2', type: 'radio', label: 'How satisfied are you?', options: [{ value: 'very', displayValue: 'Very Satisfied' }, { value: 'satisfied', displayValue: 'Satisfied' }, { value: 'neutral', displayValue: 'Neutral' }, { value: 'unsatisfied', displayValue: 'Unsatisfied' }], section: 1 },
+                   'element-3': { id: 'element-3', type: 'rating', label: 'Rate your experience', section: 1 },
+                   'element-4': { id: 'element-4', type: 'textarea', attributes: { name: 'comments' }, label: 'Additional Comments', section: 1 }
+               }
+           },
+           'job-application': {
+               title: "Job Application Form",
+               sections: [{ id: 1, title: "Personal Information", elements: ['element-1', 'element-2', 'element-3', 'element-4'] }],
+               elements: {
+                   'element-1': { id: 'element-1', type: 'header', tag: 'h3', label: 'Job Application', content: 'Job Application Form', section: 1 },
+                   'element-2': { id: 'element-2', type: 'input', attributes: { type: 'text' }, label: 'Full Name', required: true, section: 1 },
+                   'element-3': { id: 'element-3', type: 'input', attributes: { type: 'email' }, label: 'Email Address', required: true, section: 1 },
+                   'element-4': { id: 'element-4', type: 'input', attributes: { type: 'file' }, label: 'Upload Resume', required: true, section: 1 }
+               }
+           },
+           feedback: {
+               title: "Feedback Form",
+               sections: [{ id: 1, title: "Your Feedback", elements: ['element-1', 'element-2', 'element-3'] }],
+               elements: {
+                   'element-1': { id: 'element-1', type: 'header', tag: 'h3', label: 'Feedback Form', content: 'We value your feedback', section: 1 },
+                   'element-2': { id: 'element-2', type: 'rating', label: 'Overall Experience', section: 1 },
+                   'element-3': { id: 'element-3', type: 'textarea', label: 'Suggestions for Improvement', section: 1 }
+               }
+           }
+       };
+       
+       const selectedTemplate = templates[templateType] || templates.blank;
+       
+       // Load template data into global state
+       formElements = selectedTemplate.elements;
+       formSections = {
+           1: {
+               title: selectedTemplate.sections[0]?.title || "Section 1",
+               elements: selectedTemplate.sections[0]?.elements || []
+           }
+       };
+       elementCounter = Object.keys(selectedTemplate.elements).length;
+       
+       // Refresh the canvas
+       if (typeof renderFormSections === 'function') {
+           renderFormSections();
+       }
+       
+       // Save to storage
+       saveToStorage('lastForm', formElements);
+       localStorage.setItem('formBuilder_lastForm', JSON.stringify(formElements));
+       
+       showToast(selectedTemplate.title + ' loaded successfully!', 'success');
+   }
+  </script>
+  
+  <!-- Floating AI Chat Button -->
+  <button id="ai-chat-toggle" class="ai-chat-toggle" title="Chat with AI Assistant" aria-label="Open AI chat assistant">
+   <i class="fas fa-robot"></i>
+  </button>
+  
+  <!-- AI Chat Panel -->
+  <div id="ai-chat-panel" class="ai-chat-panel">
+   <div class="ai-chat-header">
+    <div class="d-flex align-items-center">
+     <i class="fas fa-robot me-2"></i>
+     <h6 class="mb-0">AI Form Assistant</h6>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <button id="ai-chat-settings" class="btn-icon" title="Chat Settings" aria-label="Settings">
+      <i class="fas fa-cog"></i>
+     </button>
+     <button id="ai-chat-close" class="btn-icon" aria-label="Close chat">
+      <i class="fas fa-times"></i>
+     </button>
+    </div>
+   </div>
+   
+   <!-- Chat Settings Panel -->
+   <div id="ai-chat-settings-panel" class="ai-chat-settings-panel" style="display: none;">
+    <div class="settings-header">
+     <h6 class="mb-0"><i class="fas fa-cog me-2"></i>Chat Settings</h6>
+     <button id="ai-chat-settings-close" class="btn-icon-sm">
+      <i class="fas fa-times"></i>
+     </button>
+    </div>
+    <div class="settings-content">
+     <div class="setting-item">
+      <div class="setting-label">
+       <i class="fas fa-comments me-2"></i>Free Chat Mode
+       <small class="d-block text-muted">Allow general conversations beyond form building</small>
+      </div>
+      <label class="toggle-switch">
+       <input type="checkbox" id="ai-free-chat-toggle">
+       <span class="toggle-slider"></span>
+      </label>
+     </div>
+     <div class="setting-item">
+      <div class="setting-label">
+       <i class="fas fa-history me-2"></i>Full Conversation History
+       <small class="d-block text-muted">Use all messages (default: last 10)</small>
+      </div>
+      <label class="toggle-switch">
+       <input type="checkbox" id="ai-full-history-toggle">
+       <span class="toggle-slider"></span>
+      </label>
+     </div>
+     <div class="setting-item">
+      <div class="setting-label">
+       <i class="fas fa-infinity me-2"></i>Unlimited Context
+       <small class="d-block text-muted">Include all form details in every message</small>
+       <small class="d-block text-warning"><i class="fas fa-exclamation-triangle"></i> May consume 100-500+ requests per message with large forms</small>
+      </div>
+      <label class="toggle-switch">
+       <input type="checkbox" id="ai-unlimited-context-toggle">
+       <span class="toggle-slider"></span>
+      </label>
+     </div>
+     <div class="setting-info">
+      <small>
+       <i class="fas fa-info-circle me-1"></i>Estimated next request: <strong id="ai-context-size">~2,000 tokens</strong>
+       <br>
+       <span class="text-muted" style="font-size: 10px;">
+        💡 Gemini charges ~1 request per 1,000 tokens (input + output combined)
+       </span>
+      </small>
+     </div>
+     <div class="setting-divider"></div>
+     <div class="setting-usage">
+      <div class="setting-header-small">
+       <i class="fas fa-chart-line me-2"></i>Current Session Usage (Last Minute)
+      </div>
+      <div class="usage-bars">
+       <div class="usage-item">
+        <div class="usage-label">
+         <span>Tokens</span>
+         <span id="usage-tokens-text">0 / 60,000</span>
+        </div>
+        <div class="usage-bar">
+         <div class="usage-bar-fill" id="usage-tokens-bar" style="width: 0%"></div>
+        </div>
+       </div>
+       <div class="usage-item">
+        <div class="usage-label">
+         <span>Requests</span>
+         <span id="usage-requests-text">0 / 3</span>
+        </div>
+        <div class="usage-bar">
+         <div class="usage-bar-fill" id="usage-requests-bar" style="width: 0%"></div>
+        </div>
+       </div>
+      </div>
+      <small class="text-muted d-block mt-2" style="font-size: 10px;">
+       <i class="fas fa-sync-alt me-1"></i>Resets every minute. Based on <span id="current-model-name">selected model</span> limits.
+      </small>
+     </div>
+    </div>
+   </div>
+   
+   <div class="ai-chat-messages" id="ai-chat-messages">
+    <div class="ai-message">
+     <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+     <div class="ai-bubble">
+      👋 <strong>Hi! I'm your AI Form Assistant with advanced capabilities:</strong>
+      <br><br>
+      <strong>🎯 What I Can Do:</strong>
+      <ul class="mb-2 mt-2">
+       <li><strong>Create</strong> - Build complete forms from scratch</li>
+       <li><strong>Add</strong> - Insert new fields to existing forms</li>
+       <li><strong>Modify</strong> - Change any field properties</li>
+       <li><strong>Remove</strong> - Delete unwanted fields</li>
+       <li><strong>Analyze</strong> - Review and suggest improvements</li>
+      </ul>
+      <strong>💬 Just tell me what you need:</strong><br>
+      • "Add an email field"<br>
+      • "Make name field optional"<br>
+      • "Create a registration form"<br>
+      • "Remove the phone field"<br>
+      • "Add dependent dropdowns for countries and cities"
+     </div>
+    </div>
+   </div>
+   
+   <div class="ai-chat-input-area">
+    <textarea id="ai-chat-input" class="ai-chat-input" placeholder="Describe the form you want to create..." rows="2"></textarea>
+    <button id="ai-chat-send" class="ai-chat-send-btn" aria-label="Send message">
+     <i class="fas fa-paper-plane"></i>
+    </button>
+   </div>
+   
+   <div class="ai-chat-model-selector">
+    <div class="model-selector-row">
+     <label for="ai-chat-model-select" class="model-label">
+      <i class="fas fa-robot"></i> Model:
+     </label>
+     <select id="ai-chat-model-select" class="model-select">
+      <option value="auto">Auto (Use API Config)</option>
+      <optgroup label="OpenAI">
+       <option value="gpt-4o-mini">GPT-4o Mini</option>
+       <option value="gpt-4o">GPT-4o</option>
+       <option value="gpt-4-turbo">GPT-4 Turbo</option>
+      </optgroup>
+      <optgroup label="Anthropic">
+       <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+       <option value="claude-3-haiku-20240307">Claude 3 Haiku</option>
+      </optgroup>
+      <optgroup label="Google">
+       <option value="gemini-1.5-flash-latest">Gemini 1.5 Flash Latest</option>
+       <option value="gemini-1.5-pro-latest">Gemini 1.5 Pro Latest</option>
+       <option value="gemini-flash-latest">Gemini Flash Latest</option>
+       <option value="gemini-pro-latest">Gemini Pro Latest</option>
+      </optgroup>
+      <optgroup label="Groq">
+       <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant</option>
+       <option value="llama-3.3-70b-instruct">Llama 3.3 70B Instruct</option>
+      </optgroup>
+      <option value="custom">✏️ Custom Model...</option>
+     </select>
+    </div>
+    <div id="ai-chat-custom-model-wrapper" class="custom-model-wrapper" style="display: none;">
+     <input type="text" id="ai-chat-custom-model" class="custom-model-input" placeholder="Enter custom model name (e.g., gemini-flash-latest)">
+    </div>
+   </div>
+  </div>
+  
+ </body>
+</html>
+
