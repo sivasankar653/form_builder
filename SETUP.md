@@ -54,7 +54,7 @@ cd ~/xampp/htdocs  # Linux
 
 # Extract form builder
 # Or clone from Git:
-git clone https://github.com/yourusername/form-builder.git form_builder
+git clone https://github.com/sivasankar653/form_builder.git form_builder
 cd form_builder
 ```
 
@@ -160,7 +160,7 @@ http://yourdomain.com/form_builder/
 #### Step 1: Download Application
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/form-builder.git /var/www/html/form_builder
+git clone https://github.com/sivasankar653/form_builder.git /var/www/html/form_builder
 cd /var/www/html/form_builder
 ```
 
@@ -242,7 +242,7 @@ sudo yum install nginx php-fpm php-curl php-json
 
 #### Step 2: Download Application
 ```bash
-git clone https://github.com/yourusername/form-builder.git /var/www/form_builder
+git clone https://github.com/sivasankar653/form_builder.git /var/www/form_builder
 ```
 
 #### Step 3: Create Nginx Configuration
@@ -642,7 +642,7 @@ cp -r /var/www/form_builder /var/www/form_builder.backup
 
 # 2. Download latest version
 cd /var/www
-git clone --branch main https://github.com/yourusername/form-builder.git form_builder
+git clone --branch main https://github.com/sivasankar653/form_builder.git form_builder_new
 
 # 3. Copy configuration
 cp form_builder.backup/config.php form_builder/
@@ -665,5 +665,4 @@ rm -rf form_builder/cache/*
 - **Documentation**: See README.md and FEATURES.md
 - **Issues**: GitHub Issues for bug reports
 - **Discussions**: GitHub Discussions for questions
-- **Email**: contact@example.com
 

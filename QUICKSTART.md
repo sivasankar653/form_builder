@@ -398,7 +398,6 @@ Solution:
 ### Community Help
 - GitHub Issues: Report bugs
 - GitHub Discussions: Ask questions
-- Email: contact@example.com
 
 ---
 
@@ -472,8 +471,7 @@ A: Export as JSON. Store multiple copies!
 
 - 🐛 **Bug Report**: GitHub Issues
 - 💬 **Questions**: GitHub Discussions
-- 📧 **Contact**: contact@example.com
-- 📖 **Docs**: See README.md and FEATURES.md
+-  **Docs**: See README.md and FEATURES.md
 - ⚙️ **API**: See API_GUIDE.md
 
 ---

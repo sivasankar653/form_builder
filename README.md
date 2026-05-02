@@ -300,7 +300,7 @@ loadFormVersion(versionId);
 
 1. **Clone/Download the Repository**
    ```bash
-   git clone https://github.com/yourusername/form-builder.git
+   git clone https://github.com/sivasankar653/form_builder.git
    cd form_builder
    ```
 
@@ -642,7 +642,6 @@ This project is licensed under the MIT License - see LICENSE file for details.
 
 - **Issues**: GitHub Issues for bug reports
 - **Discussions**: GitHub Discussions for questions
-- **Email**: contact@yoursite.com
 
 ---
 

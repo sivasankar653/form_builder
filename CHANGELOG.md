@@ -290,7 +290,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Contributors
 
-- **Main Developer**: [Your Name]
+- **Main Developer**: Siva Sankar
 - **Contributors**: 
   - Bug fixes and improvements from community
   - API integration guidance from provider docs
